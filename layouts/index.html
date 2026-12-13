@@ -20,11 +20,10 @@
 <section class="process-band" aria-labelledby="process-title">
   <div class="wrap process-content">
     <div><p class="section-index">研究流程</p><h2 id="process-title">从语料到传播</h2></div>
-    <ol class="process-list">
-      <li><span>01</span><strong>提取语料</strong><small>选取可核验的中英对照文本</small></li>
-      <li><span>02</span><strong>分析表达</strong><small>观察意义、立场与语气</small></li>
-      <li><span>03</span><strong>归纳做法</strong><small>结论回到具体案例</small></li>
-      <li><span>04</span><strong>双语呈现</strong><small>转化为清楚易读的网页</small></li>
+    <ol class="process-list" aria-label="点击查看研究流程">
+      {{ range hugo.Data.process.steps }}
+      <li><details class="process-fold"><summary><span>{{ .number }}</span><strong>{{ .shortTitle }}</strong><small>{{ .teaser }}</small></summary><div class="process-fold-content"><p>{{ .description }}</p><small>需要记录：{{ .record }}</small><a href="#transparency">查看过程记录 ↗</a></div></details></li>
+      {{ end }}
     </ol>
   </div>
 </section>
