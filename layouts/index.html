@@ -96,15 +96,54 @@
   </div>
 </section>
 
+<section class="transparency-section" id="transparency">
+  <div class="wrap">
+    <div class="section-heading">
+      <div><p class="section-index">03 / 过程透明</p><h2>每个案例，都能找到来路</h2></div>
+      <p>记录语料如何检索、提取、对照和核验。检索日志补齐前，不把候选材料写成研究结果。</p>
+    </div>
+    <div class="transparency-status">
+      {{ $verifiedCases := where hugo.Data.cases "verificationStatus" "已核验" }}
+      <div><span>已核验案例</span><strong>{{ len $verifiedCases }}</strong></div>
+      <div><span>案例规划位</span><strong>{{ len hugo.Data.cases }}</strong></div>
+      <p>观点性表达计划 3–4 条；四字格 / 成语计划 4–5 条。规划数不等于已完成样本数。</p>
+    </div>
+    <div class="process-steps">
+      {{ range hugo.Data.process.steps }}
+      <article class="process-step">
+        <span class="step-number">{{ .number }}</span>
+        <div><p class="step-status">{{ .status }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p><small>过程记录：{{ .record }}</small></div>
+      </article>
+      {{ end }}
+    </div>
+    <div class="transparency-details">
+      <article class="transparency-card">
+        <p class="eyebrow">检索与提取工具</p>
+        <h3>{{ hugo.Data.process.tools.title }}</h3>
+        <p>{{ hugo.Data.process.tools.guidance }}</p>
+        <div class="log-field"><b>本项目实际使用工具 / 版本</b><span>{{ hugo.Data.process.tools.actual }}</span></div>
+        <div class="log-field"><b>检索词、日期与范围</b><span>{{ hugo.Data.process.tools.searchLog }}</span></div>
+      </article>
+      <article class="transparency-card ai-disclosure">
+        <p class="eyebrow">AI 使用说明</p>
+        <h3>辅助搭建页面，研究材料回到原始文本</h3>
+        <p>{{ hugo.Data.process.ai.disclosure }}</p>
+        <div class="ai-boundary"><b>记录原则</b><span>{{ hugo.Data.process.ai.recordRule }}</span></div>
+      </article>
+    </div>
+    <p class="transparency-footnote">每条案例只有在中文原文、正式英文译文、版本与篇章页码完成核对后，才可将状态改为“已核验”。未核验材料只作为候选或待录入项展示。</p>
+  </div>
+</section>
+
 <section class="strategy-section wrap" id="strategies">
   <div class="section-heading">
-    <div><p class="section-index">03 / 翻译与传播做法</p><h2>结论从案例中生长</h2></div>
+    <div><p class="section-index">04 / 翻译与传播做法</p><h2>结论从案例中生长</h2></div>
     <p>小样本结论只描述已观察到的案例，不外推为普遍规律。</p>
   </div>
   <div class="strategy-placeholder">
     <span class="strategy-mark">↗</span><div>{{ range first 1 hugo.Data.strategies }}<span class="status-pill">{{ .status }}</span>{{ end }}<h3>案例补齐后归纳</h3><p>将根据已核验的观点性表达与四字格案例，归纳翻译处理方式、适用语境和读者理解效果，并链接到支持该观察的具体案例。</p></div>
   </div>
-  <div class="glossary-heading"><div><p class="section-index">04 / 术语小词典</p><h2>几个关键词</h2></div><p>释义和译名待来源核对；不作为权威定义。</p></div>
+  <div class="glossary-heading"><div><p class="section-index">05 / 术语小词典</p><h2>几个关键词</h2></div><p>释义和译名待来源核对；不作为权威定义。</p></div>
   <div class="glossary-grid">
     {{ range hugo.Data.terms }}
     <article class="term-card"><span class="status-pill">{{ .status }}</span><h3>{{ .term }}</h3><p class="term-english">{{ .english }}</p><p>{{ .explanation }}</p></article>
@@ -114,7 +153,7 @@
 
 <section class="method-section" id="method">
   <div class="wrap method-grid">
-    <div class="method-intro"><p class="section-index">05 / 研究方法与资料说明</p><h2>让每个判断<br>都能回到出处</h2><p>这是一份阶段性网页雏形。语料数量显示为计划值，等材料核验后再更新实际数量与分析结论。</p></div>
+    <div class="method-intro"><p class="section-index">06 / 研究方法与资料说明</p><h2>让每个判断<br>都能回到出处</h2><p>这是一份阶段性网页雏形。语料数量显示为计划值，等材料核验后再更新实际数量与分析结论。</p></div>
     <div class="method-list">
       <article><span>01</span><div><h3>样本范围</h3><p>以项目组核定版本的《习近平谈治国理政》为语料来源；计划整理 3–4 条观点性表达及 4–5 条四字格/成语。</p></div></article>
       <article><span>02</span><div><h3>分析维度</h3><p>观点性表达关注事实说明、评价、倡议及立场语气；四字格关注形象、褒贬、语气和表达节奏。</p></div></article>

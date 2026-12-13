@@ -22,9 +22,13 @@ disableKinds = ['taxonomy', 'term']
     url = '#strategies'
     weight = 3
   [[menus.main]]
+    name = '过程透明'
+    url = '#transparency'
+    weight = 4
+  [[menus.main]]
     name = '研究方法'
     url = '#method'
-    weight = 4
+    weight = 5
 
 [caches]
   [caches.images]
