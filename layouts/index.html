@@ -43,7 +43,7 @@
     <p>背景卡片保留来源名称与链接。具体史实和引文在核验后录入。</p>
   </div>
   <div class="background-grid">
-    {{ range .Site.Data.background }}
+    {{ range hugo.Data.background }}
     <article class="background-card">
       <span class="background-period">{{ .period }}</span>
       <span class="status-pill">{{ .status }}</span>
@@ -72,7 +72,7 @@
     </div>
     <p id="case-count" class="case-count" aria-live="polite">显示 9 条规划案例 · 案例内容待项目组录入</p>
     <div class="case-grid" id="case-list">
-      {{ range .Site.Data.cases }}
+      {{ range hugo.Data.cases }}
       <article class="case-card" data-case data-category="{{ .category }}" data-search="{{ delimit (slice .categoryLabel .theme .chineseOriginal .publishedEnglish .function .stanceOrTone .translationObservation .readerNote) " " }}">
         <div class="case-topline"><span class="case-id">{{ .categoryLabel }} / {{ .number }}</span><span class="status-pill">{{ .verificationStatus }}</span></div>
         <div class="case-theme"><span>主题</span><strong>{{ .theme }}</strong></div>
@@ -102,11 +102,11 @@
     <p>小样本结论只描述已观察到的案例，不外推为普遍规律。</p>
   </div>
   <div class="strategy-placeholder">
-    <span class="strategy-mark">↗</span><div>{{ range first 1 .Site.Data.strategies }}<span class="status-pill">{{ .status }}</span>{{ end }}<h3>案例补齐后归纳</h3><p>将根据已核验的观点性表达与四字格案例，归纳翻译处理方式、适用语境和读者理解效果，并链接到支持该观察的具体案例。</p></div>
+    <span class="strategy-mark">↗</span><div>{{ range first 1 hugo.Data.strategies }}<span class="status-pill">{{ .status }}</span>{{ end }}<h3>案例补齐后归纳</h3><p>将根据已核验的观点性表达与四字格案例，归纳翻译处理方式、适用语境和读者理解效果，并链接到支持该观察的具体案例。</p></div>
   </div>
   <div class="glossary-heading"><div><p class="section-index">04 / 术语小词典</p><h2>几个关键词</h2></div><p>释义和译名待来源核对；不作为权威定义。</p></div>
   <div class="glossary-grid">
-    {{ range .Site.Data.terms }}
+    {{ range hugo.Data.terms }}
     <article class="term-card"><span class="status-pill">{{ .status }}</span><h3>{{ .term }}</h3><p class="term-english">{{ .english }}</p><p>{{ .explanation }}</p></article>
     {{ end }}
   </div>

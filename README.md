@@ -12,6 +12,8 @@ hugo server
 
 浏览器打开终端提示的本地地址即可预览。网站为静态页面，不需要 API 密钥、付费服务或 Node 依赖。
 
+Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hugo；重新打开 PowerShell 后运行 `hugo version` 确认安装成功。
+
 ## 替换占位内容
 
 案例与背景内容分开放在 `data/` 下，修改数据即可更新网页卡片，不用改页面模板。
@@ -38,3 +40,5 @@ hugo server
 ## GitHub Pages
 
 项目已包含 `.github/workflows/hugo.yaml`。推送到 `main` 后会由 GitHub Actions 构建并发布；首次使用前，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。Hugo 会在构建时生成 `public/`，该目录已加入 `.gitignore`，无需提交。
+
+当前草稿分支另有 `.github/workflows/hugo-check.yaml`，推送到 `codex/**` 分支时只运行构建检查，不会部署网站。

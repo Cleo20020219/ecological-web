@@ -1,7 +1,8 @@
 baseURL = 'https://example.org/'
-languageCode = 'zh-cn'
+locale = 'zh-CN'
 title = '生态发展话语英译的表达策略与传播呈现'
 enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
 
 [params]
   description = '以《习近平谈治国理政》中的观点性表达和四字格为例，观察生态发展话语的英译表达策略与传播呈现。'
