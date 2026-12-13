@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN">
+  {{ partial "head.html" . }}
+  <body>
+    <a class="skip-link" href="#main">跳转到正文</a>
+    {{ partial "header.html" . }}
+    <main id="main">{{ block "main" . }}{{ end }}</main>
+    {{ if .IsHome }}{{ partial "project-footer.html" . }}{{ else }}{{ partial "footer.html" . }}{{ end }}
+  </body>
+</html>
