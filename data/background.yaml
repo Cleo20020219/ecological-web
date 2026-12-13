@@ -1,21 +1,30 @@
 - id: background-1
+  threadId: resources
   period: "18 世纪相关讨论"
   title: "经济发展与土地、自然资源"
   summary: "从《国富论》中选取与经济发展、土地和自然资源相关的论述，作为背景线索。"
+  guidingQuestion: "文本如何把经济活动与土地、自然资源联系起来？"
+  relatedCaseIds: []
   sourceName: "《国富论》版本与具体篇章待项目组核定"
   sourceUrl: ""
   status: "待核验"
 - id: background-2
+  threadId: sustainability
   period: "1987"
   title: "可持续发展概念"
   summary: "介绍可持续发展概念及其提出语境，为理解后续生态发展表达提供概念背景。"
+  guidingQuestion: "这一概念如何把当代发展与未来的需要联系起来？"
+  relatedCaseIds: []
   sourceName: "原始报告及正式译文待核验"
   sourceUrl: ""
   status: "待核验"
 - id: background-3
+  threadId: ecological-civilization
   period: "当代中国"
   title: "生态文明与绿色发展"
   summary: "整理与本项目语料相关的生态文明和绿色发展政策背景。"
+  guidingQuestion: "相关政策如何表达生态文明与绿色发展的关系？"
+  relatedCaseIds: []
   sourceName: "具体政策名称、发布日期与链接待项目组提供"
   sourceUrl: ""
   status: "待核验"

@@ -41,18 +41,34 @@
     <div><p class="section-index">01 / 背景脉络</p><h2>先理解概念从哪里来</h2></div>
     <p>背景卡片保留来源名称与链接。具体史实和引文在核验后录入。</p>
   </div>
-  <div class="background-grid">
-    {{ range hugo.Data.background }}
-    <article class="background-card">
-      <span class="background-period">{{ .period }}</span>
-      <span class="status-pill">{{ .status }}</span>
-      <h3>{{ .title }}</h3>
-      <p>{{ .summary }}</p>
-      <div class="background-source"><small>来源</small>{{ if .sourceUrl }}<a href="{{ .sourceUrl }}" target="_blank" rel="noopener">{{ .sourceName }} ↗</a>{{ else }}<span>{{ .sourceName }}</span>{{ end }}</div>
-      <div class="background-source"><small>背景说明</small><span>待核验后补入</span></div>
-    </article>
+  <div class="thread-picker" role="group" aria-label="选择一条历史线索">
+    {{ range $i, $thread := hugo.Data.background }}
+    <button type="button" class="thread-option" data-thread-option
+      data-thread-id="{{ $thread.threadId }}" data-period="{{ $thread.period }}" data-title="{{ $thread.title }}"
+      data-summary="{{ $thread.summary }}" data-question="{{ $thread.guidingQuestion }}"
+      data-source="{{ $thread.sourceName }}" data-source-url="{{ $thread.sourceUrl }}"
+      data-status="{{ $thread.status }}" data-case-ids="{{ delimit $thread.relatedCaseIds "," }}"
+      aria-pressed="false">
+      <span>{{ $thread.period }}</span><strong>{{ $thread.title }}</strong><small>选择线索 ↗</small>
+    </button>
     {{ end }}
   </div>
+  <article class="thread-focus" id="thread-focus" aria-live="polite">
+    <div class="thread-focus-main">
+      <div class="thread-focus-top"><span id="thread-period">交互阅读</span><span class="status-pill" id="thread-status">选择线索</span></div>
+      <h3 id="thread-title">从一条历史线索进入</h3>
+      <p id="thread-summary">点击上方任一线索，查看它对应的背景介绍、阅读问题和已核验的关联案例。</p>
+      <div class="thread-question"><small>带着这个问题读</small><strong id="thread-question">选择线索后，这里会显示对应的研究问题。</strong></div>
+      <div class="background-source"><small>来源</small><span id="thread-source">选择线索后显示来源记录</span><a id="thread-source-link" href="#" target="_blank" rel="noopener" hidden>打开来源 ↗</a></div>
+    </div>
+    <div class="thread-case-link">
+      <span class="section-index">线索 → 案例</span>
+      <strong id="thread-case-count">尚未选择线索</strong>
+      <p id="thread-case-message">选择线索后，案例区会筛出与之关联且已核验的表达。当前关联清单尚待项目组整理。</p>
+      <a href="#cases" id="thread-case-anchor" hidden>查看关联案例 <span>↓</span></a>
+    </div>
+  </article>
+  <p class="thread-reset-row"><button type="button" id="clear-thread-filter" hidden>取消这条线索筛选</button></p>
 </section>
 
 <section class="cases-section" id="cases">
@@ -69,10 +85,16 @@
         <button class="filter-button" type="button" data-filter="four-character" aria-pressed="false">四字格 / 成语 <span>5</span></button>
       </div>
     </div>
+    <div class="reading-mode" role="group" aria-label="选择案例阅读方式">
+      <span>阅读方式</span>
+      <button type="button" data-reading-mode="compare" aria-pressed="true" class="is-active">中英对照</button>
+      <button type="button" data-reading-mode="chinese" aria-pressed="false">只看中文</button>
+      <button type="button" data-reading-mode="english" aria-pressed="false">只看英文</button>
+    </div>
     <p id="case-count" class="case-count" aria-live="polite">显示 9 条规划案例 · 案例内容待项目组录入</p>
-    <div class="case-grid" id="case-list">
+    <div class="case-grid" id="case-list" data-reading-mode="compare">
       {{ range hugo.Data.cases }}
-      <article class="case-card" data-case data-category="{{ .category }}" data-search="{{ delimit (slice .categoryLabel .theme .chineseOriginal .publishedEnglish .function .stanceOrTone .translationObservation .readerNote) " " }}">
+      <article class="case-card" data-case data-case-id="{{ .id }}" data-verification-status="{{ .verificationStatus }}" data-category="{{ .category }}" data-search="{{ delimit (slice .categoryLabel .theme .chineseOriginal .publishedEnglish .function .stanceOrTone .translationObservation .readerNote) " " }}">
         <div class="case-topline"><span class="case-id">{{ .categoryLabel }} / {{ .number }}</span><span class="status-pill">{{ .verificationStatus }}</span></div>
         <div class="case-theme"><span>主题</span><strong>{{ .theme }}</strong></div>
         <div class="case-pair">
@@ -91,7 +113,7 @@
       </article>
       {{ end }}
     </div>
-    <div id="case-empty" class="empty-state" hidden><span>⌕</span><strong>没有匹配的案例</strong><p>试试其他关键词，或切换案例类别。</p></div>
+    <div id="case-empty" class="empty-state" hidden><span aria-hidden="true">⌕</span><strong id="case-empty-title">没有匹配的案例</strong><p id="case-empty-message">试试其他关键词，或切换案例类别。</p></div>
   </div>
 </section>
 
