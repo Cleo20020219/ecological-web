@@ -141,7 +141,7 @@
         </div>
         <p class="reader-note"><b>读者提示</b>{{ .readerNote }}</p>
         <details class="source-details"><summary>出处与版本信息 <span>+</span></summary>
-          <dl><dt>来源</dt><dd>{{ .sourceTitle }}</dd><dt>版本</dt><dd>{{ .edition }}</dd><dt>篇章</dt><dd>{{ .chapter }}</dd><dt>页码</dt><dd>{{ .page }}</dd><dt>在线参考</dt><dd>{{ if .sourceUrl }}<a href="{{ .sourceUrl }}" target="_blank" rel="noopener">{{ .sourceLinkLabel | default "打开来源 ↗" }}</a>{{ else }}待补{{ end }}{{ if .sourceUrlSecondary }}<br><a href="{{ .sourceUrlSecondary }}" target="_blank" rel="noopener">{{ .sourceLinkSecondaryLabel | default "补充来源 ↗" }}</a>{{ end }}</dd></dl>
+          <dl><dt>来源</dt><dd>{{ .sourceTitle }}</dd><dt>版本</dt><dd>{{ .edition }}</dd><dt>篇章</dt><dd>{{ .chapter }}</dd><dt>页码</dt><dd>{{ .page }}</dd><dt>在线参考</dt><dd>{{ if .sourceUrl }}<a href="{{ .sourceUrl }}" target="_blank" rel="noopener">{{ .sourceLinkLabel | default "打开来源 ↗" }}</a>{{ else }}在线参考暂缓：来源链接待重新核验{{ end }}{{ if .sourceUrlSecondary }}<br><a href="{{ .sourceUrlSecondary }}" target="_blank" rel="noopener">{{ .sourceLinkSecondaryLabel | default "补充来源 ↗" }}</a>{{ end }}</dd></dl>
         </details>
       </article>
       {{ end }}
