@@ -59,6 +59,9 @@
     const nextHash = `#${id}`;
     if (window.location.hash !== nextHash) window.history.pushState(null, "", nextHash);
     showScreen(owner.dataset.screen, false);
+    if (target.matches("[data-case]")) {
+      window.dispatchEvent(new CustomEvent("eco:case-jump", { detail: { caseId: target.dataset.caseId } }));
+    }
     requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
   });
 

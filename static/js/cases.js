@@ -163,6 +163,20 @@
     });
   }
 
+  window.addEventListener("eco:case-jump", () => {
+    if (activeThread && clearThreadButton) clearThreadButton.click();
+    activeThread = null;
+    activeFilter = "all";
+    searchInput.value = "";
+    for (const button of filters) {
+      const selected = button.dataset.filter === "all";
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    }
+    if (clearThreadButton) clearThreadButton.hidden = true;
+    updateCases();
+  });
+
   searchInput.addEventListener("input", updateCases);
   updateCases();
 })();
