@@ -130,8 +130,12 @@
     updateCases();
   }));
 
-  threadButtons.forEach((button) => button.addEventListener("click", () => selectThread(button)));
-  if (clearThreadButton) clearThreadButton.addEventListener("click", resetThread);
+  window.addEventListener("eco:thread-select", (event) => {
+    activeThread = { caseIds: new Set(event.detail.caseIds || []) };
+    if (caseAnchor) caseAnchor.hidden = true;
+    updateCases();
+  });
+  window.addEventListener("eco:thread-clear", resetThread);
 
   readingButtons.forEach((button) => button.addEventListener("click", () => {
     const mode = button.dataset.readingMode || "compare";

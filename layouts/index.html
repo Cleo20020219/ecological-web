@@ -58,7 +58,7 @@
   </div>
   <div class="thread-picker" role="group" aria-label="选择一条历史线索">
     {{ range $i, $thread := hugo.Data.background }}
-    <button type="button" class="thread-option" data-thread-option
+    <button type="button" class="thread-option" data-thread-option onclick="window.selectEcoThread(this)"
       data-thread-id="{{ $thread.threadId }}" data-period="{{ $thread.period }}" data-title="{{ $thread.title }}"
       data-summary="{{ $thread.summary }}" data-question="{{ $thread.guidingQuestion }}"
       data-quote-en="{{ $thread.quoteEn }}" data-quote-zh="{{ $thread.quoteZh }}"
@@ -90,7 +90,7 @@
       <a href="#cases" id="thread-case-anchor" hidden>查看候选案例 <span>↓</span></a>
     </div>
   </article>
-  <p class="thread-reset-row"><button type="button" id="clear-thread-filter" hidden>取消这条线索筛选</button></p>
+  <p class="thread-reset-row"><button type="button" id="clear-thread-filter" onclick="window.resetEcoThread()" hidden>取消这条线索筛选</button></p>
 </section>
 
 <section class="cases-section" id="cases" data-screen="cases">
@@ -213,7 +213,56 @@
   </div>
 </section>
 
-<script src="{{ "js/screens.js" | relURL }}" defer></script>
-<script src="{{ "js/cases.js" | relURL }}" defer></script>
-<script src="{{ "js/learning.js" | relURL }}" defer></script>
+<script>
+  window.selectEcoThread = function (button) {
+    const text = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value || ""; };
+    document.querySelectorAll("[data-thread-option]").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+      const hint = item.querySelector("small");
+      if (hint) hint.textContent = selected ? "正在阅读 · 已选中" : "选择线索 ↗";
+    });
+    text("thread-period", button.dataset.period || "历史线索");
+    text("thread-status", button.dataset.status || "背景参考");
+    text("thread-title", button.dataset.title);
+    text("thread-summary", button.dataset.summary);
+    text("thread-question", button.dataset.question);
+    text("thread-source", button.dataset.source || "来源待补");
+    text("thread-quote-en", button.dataset.quoteEn);
+    text("thread-quote-zh", button.dataset.quoteZh);
+    const quote = document.getElementById("thread-quote");
+    if (quote) quote.hidden = !button.dataset.quoteEn && !button.dataset.quoteZh;
+    [["thread-source-link", "sourceUrl", "sourceLinkLabel", "打开来源 ↗"], ["thread-source-link-secondary", "sourceUrlSecondary", "sourceLinkSecondaryLabel", "补充来源 ↗"]].forEach(([id, urlKey, labelKey, fallback]) => {
+      const link = document.getElementById(id);
+      if (!link) return;
+      link.href = button.dataset[urlKey] || "#";
+      link.hidden = !button.dataset[urlKey];
+      link.textContent = button.dataset[labelKey] || fallback;
+    });
+    const clear = document.getElementById("clear-thread-filter");
+    if (clear) clear.hidden = false;
+    window.dispatchEvent(new CustomEvent("eco:thread-select", { detail: { caseIds: (button.dataset.caseIds || "").split(",").filter(Boolean) } }));
+  };
+  window.resetEcoThread = function () {
+    document.querySelectorAll("[data-thread-option]").forEach((item) => {
+      item.classList.remove("is-active");
+      item.setAttribute("aria-pressed", "false");
+      const hint = item.querySelector("small");
+      if (hint) hint.textContent = "选择线索 ↗";
+    });
+    const text = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
+    text("thread-period", "交互阅读"); text("thread-status", "选择线索"); text("thread-title", "从一条历史线索进入");
+    text("thread-summary", "点击上方任一线索，查看它对应的背景介绍、阅读问题和已核验的关联案例。");
+    text("thread-question", "选择线索后，这里会显示对应的研究问题。"); text("thread-source", "选择线索后显示来源记录");
+    text("thread-quote-en", ""); text("thread-quote-zh", "");
+    const quote = document.getElementById("thread-quote"); if (quote) quote.hidden = true;
+    ["thread-source-link", "thread-source-link-secondary", "thread-case-anchor"].forEach((id) => { const node = document.getElementById(id); if (node) { node.hidden = true; node.href = "#"; } });
+    const clear = document.getElementById("clear-thread-filter"); if (clear) clear.hidden = true;
+    window.dispatchEvent(new CustomEvent("eco:thread-clear"));
+  };
+</script>
+<script src="{{ "js/screens.js" | relURL }}?v=20261214-1" defer></script>
+<script src="{{ "js/cases.js" | relURL }}?v=20261214-1" defer></script>
+<script src="{{ "js/learning.js" | relURL }}?v=20261214-1" defer></script>
 {{ end }}
