@@ -1,180 +1,275 @@
 - id: vp-01
   category: viewpoint
-  categoryLabel: "观点性表达"
-  number: "01"
-  theme: "保护与发展：政策判断"
-  chineseOriginal: "保护生态环境就是保护生产力，改善生态环境就是发展生产力。"
-  publishedEnglish: "Protecting the eco-environment equates to protecting productive forces; improving the eco-environment equates to enhancing productive forces."
-  function: "事实说明 / 政策判断"
-  stanceOrTone: "以“就是”作明确、肯定的等同判断，带有鲜明价值立场。"
-  translationObservation: "原文用两组“就是”把生态保护、生态改善分别与生产力的保护、发展相连。译文用两组“equates to”保留判断关系；“发展”对应“enhancing”，可进一步核对其语义范围与语境效果。"
-  readerNote: "对照两组平行结构，并留意 productive forces 在本段政策语境中的含义。"
-  sourceTitle: "所附案例卡标注《习近平谈治国理政》第三卷，篇名《加强生态文明建设必须坚持的原则》（2018-05-18）。"
-  edition: "中英文版次、出版信息待据所用书本核对。"
-  chapter: "《加强生态文明建设必须坚持的原则》"
-  page: "待核对"
-  sourceUrl: "https://english.scio.gov.cn/m/featured/chinakeywords/2023-03/20/content_85178603.htm"
-  sourceLinkLabel: "SCIO 生态文明英译参考 ↗"
-  sourceUrlSecondary: "https://english.scio.gov.cn/featured/xigovernance/2020-08/26/content_76634732.htm"
-  sourceLinkSecondaryLabel: "SCIO《治国理政》第三卷目录 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 观点性表达
+  number: '01'
+  theme: 保护与发展：政策判断
+  chineseOriginal: 保护生态环境就是保护生产力，改善生态环境就是发展生产力。
+  publishedEnglish: Protecting the eco-environment equates to protecting productive forces; improving the eco-environment
+    equates to enhancing productive forces.
+  function: 事实说明（政策判断）
+  stanceOrTone: “就是”把生态保护与生产力发展直接等同，是带有明确价值取向的肯定性政策判断。
+  translationObservation: 原文用“就是”把生态保护与保护生产力、改善生态与发展生产力直接等同，属于带有明确价值取向的政策判断，不是中性描述。译文用“equates to”保留了这种等同判断，语气仍然肯定；但“发展生产力”译成“enhancing
+    productive forces”，把“发展”说成“提升、增强”，立场没有变，但发展话语被具体化，范围变窄了。
+  readerNote: 对照两组平行结构，并留意 productive forces 在本段政策语境中的含义。
+  sourceTitle: 所附案例卡标注《习近平谈治国理政》第三卷，篇名《加强生态文明建设必须坚持的原则》（2018-05-18）。
+  edition: 中英文版次、出版信息待据所用书本核对。
+  chapter: 《加强生态文明建设必须坚持的原则》
+  page: 待核对
+  sourceUrl: https://english.scio.gov.cn/m/featured/chinakeywords/2023-03/20/content_85178603.htm
+  sourceLinkLabel: SCIO 生态文明英译参考 ↗
+  sourceUrlSecondary: https://english.scio.gov.cn/featured/xigovernance/2020-08/26/content_76634732.htm
+  sourceLinkSecondaryLabel: SCIO《治国理政》第三卷目录 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为它能清楚呈现政策判断中的等同关系，以及译文保留立场却收窄“发展”语义范围的现象。
+  expressionType: 观点性表达
+  focusExpression: ''
+  tone: positive
+  toneLabel: 正向判断
+  toneSignals:
+  - 就是
+  - equates to
+  - 保护 / 改善
 - id: vp-02
   category: viewpoint
-  categoryLabel: "观点性表达"
-  number: "02"
-  theme: "生态环境的公共价值"
-  chineseOriginal: "良好生态环境是人民群众的共有财富，是最公平的公共产品、最普惠的民生福祉。"
-  publishedEnglish: "A good eco-environment is the shared wealth of the people, a fair public product, and the most inclusive form of public wellbeing."
-  function: "评价 / 公共价值判断"
-  stanceOrTone: "整体为正面评价；“最公平”“最普惠”提高评价强度。"
-  translationObservation: "译文用“the most inclusive”保留“最普惠”的最高级；“最公平的公共产品”译为“a fair public product”，没有保留“最”的显性最高级，评价强度在此处可能有所弱化。"
-  readerNote: "比较原文两处“最”与译文最高级标记的对应情况。"
-  sourceTitle: "所附案例卡标注《习近平谈治国理政》第三卷。SCIO 英文专题页可核对所引英译及相关术语；卷页仍待核。"
-  edition: "中英文版次、出版信息待据所用书本核对。"
-  chapter: "案例卡未注明具体篇名"
-  page: "待核对"
-  sourceUrl: "https://english.scio.gov.cn/m/featured/chinakeywords/2023-03/20/content_85178603.htm"
-  sourceLinkLabel: "SCIO 生态文明英译参考 ↗"
-  sourceUrlSecondary: "https://english.scio.gov.cn/featured/xigovernance/2020-08/26/content_76634732.htm"
-  sourceLinkSecondaryLabel: "SCIO《治国理政》第三卷目录 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 观点性表达
+  number: '02'
+  theme: 生态环境的公共价值
+  chineseOriginal: 良好生态环境是人民群众的共有财富，是最公平的公共产品、最普惠的民生福祉。
+  publishedEnglish: A good eco-environment is the shared wealth of the people, a fair public product, and the most inclusive
+    form of public wellbeing.
+  function: 评价（正面评价）
+  stanceOrTone: “共有财富”“最公平”“最普惠”对良好生态环境作出明确的正面评价，突出公共性和民生价值。
+  translationObservation: 原文是强烈的正面评价，“最公平”“最普惠”都是最高级评价词。译文用“the most inclusive”保留了“最普惠”的评价强度，但“最公平的公共产品”只译成“a fair public
+    product”，丢掉了“最”的最高级，正面评价在这里被弱化；整体立场仍是肯定、正面的。
+  readerNote: 比较原文两处“最”与译文最高级标记的对应情况。
+  sourceTitle: 所附案例卡标注《习近平谈治国理政》第三卷。SCIO 英文专题页可核对所引英译及相关术语；卷页仍待核。
+  edition: 中英文版次、出版信息待据所用书本核对。
+  chapter: 案例卡未注明具体篇名
+  page: 待核对
+  sourceUrl: https://english.scio.gov.cn/m/featured/chinakeywords/2023-03/20/content_85178603.htm
+  sourceLinkLabel: SCIO 生态文明英译参考 ↗
+  sourceUrlSecondary: https://english.scio.gov.cn/featured/xigovernance/2020-08/26/content_76634732.htm
+  sourceLinkSecondaryLabel: SCIO《治国理政》第三卷目录 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为它提供了可对照的评价强度案例：译文部分保留最高级，部分弱化“最”的程度。
+  expressionType: 观点性表达
+  focusExpression: ''
+  tone: positive
+  toneLabel: 正面评价
+  toneSignals:
+  - 共有财富
+  - 最公平
+  - 最普惠
+  - the most inclusive
 - id: vp-03
   category: viewpoint
-  categoryLabel: "观点性表达"
-  number: "03"
-  theme: "人与自然：共同体与行动要求"
-  chineseOriginal: "人与自然是生命共同体，人类必须尊重自然、顺应自然、保护自然。"
-  publishedEnglish: "Man and nature form a community of life; we, as human beings, must respect nature, follow its ways, and protect it."
-  function: "行动倡议 / 规范性要求"
-  stanceOrTone: "“必须”提出明确要求；三组并列动词形成号召。"
-  translationObservation: "译文用“must”保留要求强度，并以“we, as human beings”呈现行动主体；“follow its ways”对应“顺应自然”，语气较直接。其是否弱化原文庄重感，应结合上下文与所用版本再判断。"
-  readerNote: "观察“尊重—顺应—保护”的并列次序，以及必须 / must 的语气力度。"
-  sourceTitle: "《习近平在中国共产党第十九次全国代表大会上的报告》，第九部分（2017-10-18）；同文收录卷次与页码待核。"
-  edition: "案例卡标注《习近平谈治国理政》第三卷；版次与卷次待核。"
-  chapter: "九、加快生态文明体制改革，建设美丽中国"
-  page: "待核对"
-  sourceUrl: "https://www.neac.gov.cn/seac/c103372/202201/1156519.shtml"
-  sourceLinkLabel: "国家民委网站双语报告 ↗"
-  sourceUrlSecondary: "https://english.scio.gov.cn/featured/xigovernance/2020-08/26/content_76634732.htm"
-  sourceLinkSecondaryLabel: "SCIO《治国理政》第三卷目录 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 观点性表达
+  number: '03'
+  theme: 人与自然：共同体与行动要求
+  chineseOriginal: 人与自然是生命共同体，人类必须尊重自然、顺应自然、保护自然。
+  publishedEnglish: Man and nature form a community of life; we, as human beings, must respect nature, follow its ways, and
+    protect it.
+  function: 倡议（规范性倡议）
+  stanceOrTone: “必须”提出明确要求，带有号召和约束意味。
+  translationObservation: 原文是规范性倡议，“必须”提出明确要求，带有号召和约束意味。译文用“must”保留了要求的强度，也用“we, as human beings”把“人类”变成包括说话者在内的行动主体，号召意味更直接；但“顺应自然”译成“follow
+    its ways”，语气更口语化，原文的庄重感和规范性弱了一些。
+  readerNote: 观察“尊重—顺应—保护”的并列次序，以及必须 / must 的语气力度。
+  sourceTitle: 《习近平在中国共产党第十九次全国代表大会上的报告》，第九部分（2017-10-18）；同文收录卷次与页码待核。
+  edition: 案例卡标注《习近平谈治国理政》第三卷；版次与卷次待核。
+  chapter: 九、加快生态文明体制改革，建设美丽中国
+  page: 待核对
+  sourceUrl: https://www.neac.gov.cn/seac/c103372/202201/1156519.shtml
+  sourceLinkLabel: 国家民委网站双语报告 ↗
+  sourceUrlSecondary: https://english.scio.gov.cn/featured/xigovernance/2020-08/26/content_76634732.htm
+  sourceLinkSecondaryLabel: SCIO《治国理政》第三卷目录 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为它能同时观察情态词“必须”的力度、译文行动主体的变化，以及“follow its ways”带来的语体差异。
+  expressionType: 观点性表达
+  focusExpression: ''
+  tone: positive
+  toneLabel: 正向倡议
+  toneSignals:
+  - 必须
+  - 尊重 / 顺应 / 保护
+  - must
+  - follow its ways
 - id: vp-04
   category: viewpoint
-  categoryLabel: "观点性表达"
-  number: "04"
-  theme: "生态破坏的因果警示"
-  chineseOriginal: "人类对大自然的伤害最终会伤及人类自身，这是无法抗拒的规律。"
-  publishedEnglish: "Any harm we inflict on nature will eventually return to haunt us. This is a reality we have to face."
-  function: "警示 / 因果判断"
-  stanceOrTone: "先指出后果，再以规律性判断强化警示。"
-  translationObservation: "“will eventually”保留“最终会”的预示；“return to haunt us”传递警示意味。“无法抗拒的规律”译为“This is a reality we have to face”，从规律性表述转为直接面对现实的劝告，语气侧重点有所变化。"
-  readerNote: "比较原文“规律”的必然性与译文“reality we have to face”的劝告语气。"
-  sourceTitle: "《习近平在中国共产党第十九次全国代表大会上的报告》，第九部分（2017-10-18）；同文收录卷次与页码待核。"
-  edition: "案例卡标注《习近平谈治国理政》第三卷；版次与卷次待核。"
-  chapter: "九、加快生态文明体制改革，建设美丽中国"
-  page: "待核对"
-  sourceUrl: "https://www.neac.gov.cn/seac/c103372/202201/1156519.shtml"
-  sourceLinkLabel: "国家民委网站双语报告 ↗"
-  sourceUrlSecondary: "https://english.scio.gov.cn/featured/xigovernance/2020-08/26/content_76634732.htm"
-  sourceLinkSecondaryLabel: "SCIO《治国理政》第三卷目录 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 观点性表达
+  number: '04'
+  theme: 生态破坏的因果警示
+  chineseOriginal: 人类对大自然的伤害最终会伤及人类自身，这是无法抗拒的规律。
+  publishedEnglish: Any harm we inflict on nature will eventually return to haunt us. This is a reality we have to face.
+  function: 警示（因果警示）
+  stanceOrTone: 先指出伤害自然会反噬人类的后果，再用规律性判断加强警示。
+  translationObservation: 原文是因果警示，先用“最终会伤及人类自身”说明后果，再用“无法抗拒的规律”强化必然性和权威性。译文用“will eventually”保留了“最终会”的必然判断，“return to haunt
+    us”保留了警示意味；但“无法抗拒的规律”译成“a reality we have to face”，把“规律”降成了“现实”，必然性和理论权威感被弱化，整体更像直接劝告。
+  readerNote: 比较原文“规律”的必然性与译文“reality we have to face”的劝告语气。
+  sourceTitle: 《习近平在中国共产党第十九次全国代表大会上的报告》，第九部分（2017-10-18）；同文收录卷次与页码待核。
+  edition: 案例卡标注《习近平谈治国理政》第三卷；版次与卷次待核。
+  chapter: 九、加快生态文明体制改革，建设美丽中国
+  page: 待核对
+  sourceUrl: https://www.neac.gov.cn/seac/c103372/202201/1156519.shtml
+  sourceLinkLabel: 国家民委网站双语报告 ↗
+  sourceUrlSecondary: https://english.scio.gov.cn/featured/xigovernance/2020-08/26/content_76634732.htm
+  sourceLinkSecondaryLabel: SCIO《治国理政》第三卷目录 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为它体现了负面后果与警示立场的传达，也显示译文可能弱化原文的必然性和理论权威感。
+  expressionType: 观点性表达
+  focusExpression: ''
+  tone: negative
+  toneLabel: 因果警示
+  toneSignals:
+  - 伤害自然
+  - 伤及人类自身
+  - 无法抗拒的规律
+  - return to haunt us
 - id: idiom-01
   category: four-character
-  categoryLabel: "四字格 / 成语"
-  number: "05"
-  theme: "自然意象与价值判断"
-  chineseOriginal: "绿水青山就是金山银山。"
-  publishedEnglish: "Clear waters and green mountains are invaluable assets."
-  function: "自然意象表达 / 价值判断"
-  stanceOrTone: "正面评价；把自然景观与价值判断并置。"
-  translationObservation: "材料中的译文保留“清水、青山”的景观意象，并把“金山银山”转换为“invaluable assets”。SCIO 相关英文材料也使用“lucid waters and lush mountains are invaluable assets”，两种措辞需按最终选定版本核对，不在此合并为同一译文。"
-  readerNote: "材料译文与相关官方英文表述存在措辞差异，请先确认实际采用的书本英译。"
-  sourceTitle: "所附案例卡标注《习近平谈治国理政》第二卷；版次、篇章和页码待核。"
-  edition: "案例卡标注第二卷；实际版次待据所用书本核对。"
-  chapter: "待核对"
-  page: "待核对"
-  sourceUrl: "https://english.scio.gov.cn/m/featured/xigovernance/2018-04/27/content_41922532.htm"
-  sourceLinkLabel: "SCIO《治国理政》第二卷目录 ↗"
-  sourceUrlSecondary: "https://english.scio.gov.cn/m/featured/chinakeywords/2023-03/20/content_85178603.htm"
-  sourceLinkSecondaryLabel: "SCIO 相关生态文明英译 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 四字格 / 成语
+  number: '05'
+  theme: 自然意象与价值判断
+  chineseOriginal: 绿水青山就是金山银山。
+  publishedEnglish: Clear waters and green mountains are invaluable assets.
+  function: 自然意象表达 / 价值判断
+  stanceOrTone: “绿水青山”以鲜明自然景观承载积极、褒义色彩；整句将生态景观与价值判断并置。
+  translationObservation: “绿水青山”以“绿”“青”描绘植被繁茂、山水清澈的自然景观，具有鲜明的视觉形象和积极、褒义的情感色彩。译文采用“clear waters and green mountains”，保留了“水清、山绿”的核心自然意象；“金山银山”没有直译为“gold
+    mountains and silver mountains”，而是转化为“invaluable assets”，将具象的金银意象转换为英语读者容易理解的价值概念。这样处理弱化了汉语原句的对仗和形象冲击，却强化了其经济价值判断，使生态保护与发展收益之间的关系更清晰，便于跨文化传播。
+  readerNote: 材料译文与相关官方英文表述存在措辞差异，请先确认实际采用的书本英译。
+  sourceTitle: 所附案例卡标注《习近平谈治国理政》第二卷；版次、篇章和页码待核。
+  edition: 案例卡标注第二卷；实际版次待据所用书本核对。
+  chapter: 待核对
+  page: 待核对
+  sourceUrl: https://english.scio.gov.cn/m/featured/xigovernance/2018-04/27/content_41922532.htm
+  sourceLinkLabel: SCIO《治国理政》第二卷目录 ↗
+  sourceUrlSecondary: https://english.scio.gov.cn/m/featured/chinakeywords/2023-03/20/content_85178603.htm
+  sourceLinkSecondaryLabel: SCIO 相关生态文明英译 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为一个句子同时包含正向自然意象和价值判断，便于观察译文何处保留画面、何处把意象转成概念。
+  expressionType: 四字格 / 观点表达
+  focusExpression: 绿水青山
+  tone: positive
+  toneLabel: 正向意象 / 价值判断
+  toneSignals:
+  - 绿水青山
+  - 金山银山
+  - invaluable assets
 - id: idiom-02
   category: four-character
-  categoryLabel: "四字格 / 成语"
-  number: "06"
-  theme: "景象描写与语义压缩"
-  chineseOriginal: "9年来，蓝天白云重新展现。"
-  publishedEnglish: "Over the past nine years, solid steps have been taken to build a beautiful China: Blue skies are returning."
-  function: "成效说明 / 景象描写"
-  stanceOrTone: "以自然景象呈现环境治理成效，语气积极。"
-  translationObservation: "译文保留“蓝天”这一核心景象，以“are returning”表现恢复过程；没有单独译出“白云”，画面细节较原文压缩。"
-  readerNote: "所附材料标注第三卷，但“九年来”及英文段落的卷次需对照原书；SCIO 第四卷目录也列有相关生态篇章。"
-  sourceTitle: "材料标注《习近平谈治国理政》第三卷，卷次存在待核点；请对照所用印本与官方卷目。"
-  edition: "材料标注第三卷；卷次、版本与页码待核。"
-  chapter: "待核对"
-  page: "待核对"
-  sourceUrl: "https://english.scio.gov.cn/m/featured/xigovernance/2022-07/05/content_78305918.htm"
-  sourceLinkLabel: "SCIO《治国理政》第四卷介绍 ↗"
-  sourceUrlSecondary: "https://english.scio.gov.cn/governanceofchina/2022-07/15/content_85182331.htm"
-  sourceLinkSecondaryLabel: "SCIO 第四卷目录 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 四字格 / 成语
+  number: '06'
+  theme: 景象描写与语义压缩
+  chineseOriginal: 9年来，蓝天白云重新展现。
+  publishedEnglish: 'Over the past nine years, solid steps have been taken to build a beautiful China: Blue skies are returning.'
+  function: 成效说明 / 景象描写
+  stanceOrTone: 色彩鲜明的景象描写传递积极评价，并带有对环境改善的欣喜和肯定。
+  translationObservation: “蓝天白云”是具有画面感的四字格，色彩鲜明、语义积极，带有对环境改善的欣喜和肯定。译文使用“Blue skies are returning”，保留“蓝天”这一核心景象，但没有单独译出“白云”，属于对意象的适度压缩；“重新展现”译为“are
+    returning”，以动态表达突出蓝天景象正在恢复。译文整体简洁自然，符合英语新闻和政策文本的表达习惯，但原文“蓝天白云”更完整、更具诗意的视觉画面有所弱化。
+  readerNote: 所附材料标注第三卷，但“九年来”及英文段落的卷次需对照原书；SCIO 第四卷目录也列有相关生态篇章。
+  sourceTitle: 材料标注《习近平谈治国理政》第三卷，卷次存在待核点；请对照所用印本与官方卷目。
+  edition: 材料标注第三卷；卷次、版本与页码待核。
+  chapter: 待核对
+  page: 待核对
+  sourceUrl: https://english.scio.gov.cn/m/featured/xigovernance/2022-07/05/content_78305918.htm
+  sourceLinkLabel: SCIO《治国理政》第四卷介绍 ↗
+  sourceUrlSecondary: https://english.scio.gov.cn/governanceofchina/2022-07/15/content_85182331.htm
+  sourceLinkSecondaryLabel: SCIO 第四卷目录 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为它能观察四字格景象在译文中的信息压缩、动态表达和情感画面变化。
+  expressionType: 四字格
+  focusExpression: 蓝天白云
+  tone: positive
+  toneLabel: 正面成效表达
+  toneSignals:
+  - 蓝天白云
+  - 重新展现
+  - Blue skies are returning
 - id: idiom-03
   category: four-character
-  categoryLabel: "四字格 / 成语"
-  number: "07"
-  theme: "根本原因与系统治理"
-  chineseOriginal: "要从生态系统整体性和流域系统性出发，追根溯源、系统治疗，防止头痛医头、脚痛医脚。"
-  publishedEnglish: "We must take a holistic and systematic view of the ecosystem and the Yangtze River Basin, identify the root causes of existing problems, carry out systematic protection and restoration, and avoid any resort to stopgap measures."
-  function: "治理要求 / 系统性倡议"
-  stanceOrTone: "要求从整体和根源入手，反对只处理局部症状。"
-  translationObservation: "“追根溯源”译为“identify the root causes”，把成语压缩的逻辑展开；“系统治疗”转为“systematic protection and restoration”。“root”保留了“根”的隐喻，同时解释出治理对象。"
-  readerNote: "对照“追根溯源”与“root causes”，以及两处系统性表达的衔接。"
-  sourceTitle: "习近平在全面推动长江经济带发展座谈会上的讲话（2020-11-14）；所附案例卡标注《习近平谈治国理政》第四卷，页码待核。"
-  edition: "案例卡标注第四卷；中英文版次与页码待核。"
-  chapter: "加强生态环境系统保护修复"
-  page: "待核对"
-  sourceUrl: "https://www.mem.gov.cn/xw/ztzl/xxzl/202011/t20201116_371779.shtml"
-  sourceLinkLabel: "应急管理部所载讲话原文 ↗"
-  sourceUrlSecondary: "https://english.scio.gov.cn/governanceofchina/2022-07/15/content_85182331.htm"
-  sourceLinkSecondaryLabel: "SCIO《治国理政》第四卷目录 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 四字格 / 成语
+  number: '07'
+  theme: 根本原因与系统治理
+  chineseOriginal: 要从生态系统整体性和流域系统性出发，追根溯源、系统治疗，防止头痛医头、脚痛医脚。
+  publishedEnglish: We must take a holistic and systematic view of the ecosystem and the Yangtze River Basin, identify the
+    root causes of existing problems, carry out systematic protection and restoration, and avoid any resort to stopgap measures.
+  function: 治理要求 / 系统性倡议
+  stanceOrTone: 褒义，体现科学、深入的治理态度；在语境中要求从根源入手。
+  translationObservation: “追根溯源”借“根”“源”构成形象表达，原本带有由表及里、追寻根本原因的动作感；在此处为褒义，体现科学、深入的治理态度。译文没有保留“根”“源”的具体意象，而用“identify the root
+    causes”直接表达“找出根本原因”，将成语意象转化为清晰的逻辑概念。“root”仍保留了“根”的隐喻，因此并非完全去形象化。译文语气客观、理性，增强了政策指令的可理解性，但原文四字格凝练有力的节奏感有所减弱。
+  readerNote: 对照“追根溯源”与“root causes”，以及两处系统性表达的衔接。
+  sourceTitle: 习近平在全面推动长江经济带发展座谈会上的讲话（2020-11-14）；所附案例卡标注《习近平谈治国理政》第四卷，页码待核。
+  edition: 案例卡标注第四卷；中英文版次与页码待核。
+  chapter: 加强生态环境系统保护修复
+  page: 待核对
+  sourceUrl: https://www.mem.gov.cn/xw/ztzl/xxzl/202011/t20201116_371779.shtml
+  sourceLinkLabel: 应急管理部所载讲话原文 ↗
+  sourceUrlSecondary: https://english.scio.gov.cn/governanceofchina/2022-07/15/content_85182331.htm
+  sourceLinkSecondaryLabel: SCIO《治国理政》第四卷目录 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为它可展示成语的解释性展开：逻辑被明确化，同时“root”仍保留部分原有隐喻。
+  expressionType: 成语
+  focusExpression: 追根溯源
+  tone: positive
+  toneLabel: 正向治理倡议
+  toneSignals:
+  - 追根溯源
+  - 科学、深入
+  - identify the root causes
 - id: idiom-04
   category: four-character
-  categoryLabel: "四字格 / 成语"
-  number: "08"
-  theme: "批评性形象与概念转译"
-  chineseOriginal: "……防止头痛医头、脚痛医脚。"
-  publishedEnglish: "...and avoid any resort to stopgap measures."
-  function: "治理方式批评 / 警示"
-  stanceOrTone: "带有明确批评意味，反对片面、临时的处理办法。"
-  translationObservation: "原文用“头痛”“脚痛”构成生活化对举；译文以“stopgap measures”概括其批评对象，没有保留身体意象和对仗，但直接点出临时补救的性质。"
-  readerNote: "比较形象表达与概念概括各自保留了什么信息。"
-  sourceTitle: "习近平在全面推动长江经济带发展座谈会上的讲话（2020-11-14）；所附案例卡标注《习近平谈治国理政》第四卷，页码待核。"
-  edition: "案例卡标注第四卷；中英文版次与页码待核。"
-  chapter: "加强生态环境系统保护修复"
-  page: "待核对"
-  sourceUrl: "https://www.mem.gov.cn/xw/ztzl/xxzl/202011/t20201116_371779.shtml"
-  sourceLinkLabel: "应急管理部所载讲话原文 ↗"
-  sourceUrlSecondary: "https://english.scio.gov.cn/governanceofchina/2022-07/15/content_85182331.htm"
-  sourceLinkSecondaryLabel: "SCIO《治国理政》第四卷目录 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 四字格 / 成语
+  number: 08
+  theme: 批评性形象与概念转译
+  chineseOriginal: ……防止头痛医头、脚痛医脚。
+  publishedEnglish: '...and avoid any resort to stopgap measures.'
+  function: 治理方式批评 / 警示
+  stanceOrTone: 褒贬色彩明确偏贬义，语气带有警示和批评，反对局部、短期的处理方式。
+  translationObservation: 原文通过“头痛”“脚痛”两个生活化身体意象，构成对举，形象地呈现“哪里出问题就只处理哪里”的片面做法。其褒贬色彩明确偏贬义，语气带有警示和批评。译文采用“stopgap measures”（权宜性、临时性措施）概括其核心批评对象，没有逐字保留身体意象和对仗结构，而是直接点明这种做法的性质。译文因此弱化了原文生动、略带讽刺意味的形象表达，但保留了反对短期补救、强调系统治理的立场，表达更简洁、正式，也更符合英语政策语篇的语体。
+  readerNote: 比较形象表达与概念概括各自保留了什么信息。
+  sourceTitle: 习近平在全面推动长江经济带发展座谈会上的讲话（2020-11-14）；所附案例卡标注《习近平谈治国理政》第四卷，页码待核。
+  edition: 案例卡标注第四卷；中英文版次与页码待核。
+  chapter: 加强生态环境系统保护修复
+  page: 待核对
+  sourceUrl: https://www.mem.gov.cn/xw/ztzl/xxzl/202011/t20201116_371779.shtml
+  sourceLinkLabel: 应急管理部所载讲话原文 ↗
+  sourceUrlSecondary: https://english.scio.gov.cn/governanceofchina/2022-07/15/content_85182331.htm
+  sourceLinkSecondaryLabel: SCIO《治国理政》第四卷目录 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为它呈现鲜明负面立场，可以检视译文舍弃生活化意象后如何保留批评功能。
+  expressionType: 成语 / 对举表达
+  focusExpression: 头痛医头、脚痛医脚
+  tone: negative
+  toneLabel: 批评 / 警示
+  toneSignals:
+  - 头痛医头、脚痛医脚
+  - 片面做法
+  - stopgap measures
 - id: idiom-05
   category: four-character
-  categoryLabel: "四字格 / 成语"
-  number: "09"
-  theme: "生命意象与生态修复"
-  chineseOriginal: "要推动草原森林河流湖泊休养生息……"
-  publishedEnglish: "We should promote the rehabilitation of grasslands, forests, rivers, and lakes..."
-  function: "生态修复倡议"
-  stanceOrTone: "以温和、积极的方式提出让生态系统恢复的要求。"
-  translationObservation: "“休养生息”把自然生态写成具有恢复能力的生命系统；“rehabilitation”清楚表达修复目标，但弱化了减少干扰、留出恢复时间的拟人化意味。所附英译与公开规划英译的用词相近，仍需核对书本原页。"
-  readerNote: "确认中英句子是否出自同一篇章，再判断“rehabilitation”对应的语义范围。"
-  sourceTitle: "所附案例卡标注《习近平谈治国理政》第四卷；相近中文表述也见《十四五规划纲要》，具体篇章与页码待核。"
-  edition: "案例卡标注第四卷；中英文版次与页码待核。"
-  chapter: "待核对"
-  page: "待核对"
-  sourceUrl: "https://english.scio.gov.cn/governanceofchina/2022-07/15/content_85182331.htm"
-  sourceLinkLabel: "SCIO《治国理政》第四卷目录 ↗"
-  sourceUrlSecondary: "https://wb.fj.gov.cn/English/usefulinformation/NewInitiatives/202108/t20210809_5666236.htm"
-  sourceLinkSecondaryLabel: "福建省政府所载《十四五规划纲要》英译 ↗"
-  verificationStatus: "待核验"
+  categoryLabel: 四字格 / 成语
+  number: 09
+  theme: 生命意象与生态修复
+  chineseOriginal: 要推动草原森林河流湖泊休养生息……
+  publishedEnglish: We should promote the rehabilitation of grasslands, forests, rivers, and lakes...
+  function: 生态修复倡议
+  stanceOrTone: 积极、呵护性的褒义色彩；以生命意象温和地提出生态恢复要求。
+  translationObservation: “休养生息”原本常用于形容经过消耗或动荡后休整恢复，在这里将自然生态拟人化，仿佛生态系统也需要休息、调养，形象温和，带有积极、呵护性的褒义色彩。译文使用“rehabilitation”表达生态系统恢复、修复的过程，准确传达政策目标，语气更客观、专业；但它没有保留“休养生息”中拟人化的生命意象，也弱化了“休养”所包含的减少干扰、留出恢复时间的意味。译文强化了治理行动的专业性，原文的人文关怀和形象色彩则相对淡化。
+  readerNote: 确认中英句子是否出自同一篇章，再判断“rehabilitation”对应的语义范围。
+  sourceTitle: 所附案例卡标注《习近平谈治国理政》第四卷；相近中文表述也见《十四五规划纲要》，具体篇章与页码待核。
+  edition: 案例卡标注第四卷；中英文版次与页码待核。
+  chapter: 待核对
+  page: 待核对
+  sourceUrl: https://english.scio.gov.cn/governanceofchina/2022-07/15/content_85182331.htm
+  sourceLinkLabel: SCIO《治国理政》第四卷目录 ↗
+  sourceUrlSecondary: https://wb.fj.gov.cn/English/usefulinformation/NewInitiatives/202108/t20210809_5666236.htm
+  sourceLinkSecondaryLabel: 福建省政府所载《十四五规划纲要》英译 ↗
+  verificationStatus: 待核验
+  selectionReason: 入选它，是因为它体现传统生命意象如何转为专业治理术语，以及“恢复目标”与“呵护意味”之间的取舍。
+  expressionType: 成语
+  focusExpression: 休养生息
+  tone: positive
+  toneLabel: 呵护性倡议
+  toneSignals:
+  - 休养生息
+  - 休息 / 调养
+  - rehabilitation

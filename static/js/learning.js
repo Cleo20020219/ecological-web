@@ -11,12 +11,16 @@
   let selected = null;
   let answered = false;
 
+  starts.forEach((button) => { button.disabled = true; });
   fetch(document.body.dataset.quizUrl || "data/quiz.json")
     .then((response) => {
       if (!response.ok) throw new Error("无法读取题目数据");
       return response.json();
     })
-    .then((data) => { quizData = data; })
+    .then((data) => {
+      quizData = data;
+      starts.forEach((button) => { button.disabled = false; });
+    })
     .catch(() => {
       quizPanel.hidden = false;
       quizPanel.innerHTML = '<p class="quiz-error">题目暂时无法加载，请刷新页面后重试。</p>';
@@ -36,10 +40,10 @@
 
     if (!item) {
       quizPanel.innerHTML = `
-        <div class="quiz-result"><span class="section-index">这一组完成</span>
-          <strong>${score} / ${total}</strong><h3>${score === total ? "全部答对" : "完成闯关"}</h3>
-          <p>答案解释来自当前整理的案例分析。你可以回到词条继续对照，或再玩另一种模式。</p>
-          <div class="quiz-actions"><button type="button" class="button button-primary" data-quiz-restart>再玩一次 ↻</button><button type="button" class="quiz-secondary" data-quiz-modes>切换模式</button><a href="#${escapeHtml(set.questions[0].caseId)}" class="quiz-secondary">查看相关案例 ↗</a></div>
+        <div class="quiz-result"><span class="section-index">${mode === "viewpoint" ? "ROUND COMPLETE" : "这一组完成"}</span>
+          <strong>${score} / ${total}</strong><h3>${mode === "viewpoint" ? (score === total ? "Excellent work" : "Challenge complete") : (score === total ? "全部答对" : "完成闯关")}</h3>
+          <p>Answers are based on the current case analysis. You can return to the full case or choose another mode.</p>
+          <div class="quiz-actions"><button type="button" class="button button-primary" data-quiz-restart>Play again ↻</button><button type="button" class="quiz-secondary" data-quiz-modes>Choose another mode</button><a href="#${escapeHtml(set.questions[0].caseId)}" class="quiz-secondary">View the full case ↗</a></div>
         </div>`;
       quizPanel.querySelector("[data-quiz-restart]").addEventListener("click", () => start(mode));
       quizPanel.querySelector("[data-quiz-modes]").addEventListener("click", backToModes);
@@ -51,19 +55,27 @@
         <input type="radio" name="quiz-answer" value="${optionIndex}" ${selected === optionIndex ? "checked" : ""} ${answered ? "disabled" : ""}>
         <span class="quiz-option-letter">${String.fromCharCode(65 + optionIndex)}</span><span>${escapeHtml(option)}</span>
       </label>`).join("");
+    const chineseSupport = mode === "viewpoint" ? `
+      <details class="quiz-translation"><summary>查看中文辅助（可选）</summary>
+        <div><b>案例原文</b><p>${escapeHtml(item.sourceZh)}</p></div>
+        <div><b>题目</b><p>${escapeHtml(item.questionZh)}</p></div>
+        <ol>${item.optionsZh.map((option) => `<li>${escapeHtml(option)}</li>`).join("")}</ol>
+        ${answered ? `<div><b>答案解释</b><p>${escapeHtml(item.explanationZh)}</p></div>` : ""}
+      </details>` : "";
     const feedback = answered ? `
       <div class="quiz-feedback ${selected === item.answer ? "is-correct" : "is-wrong"}" role="status">
-        <strong>${selected === item.answer ? "答对了" : "再看看这个判断"}</strong><p>${escapeHtml(item.explanation)}</p>
-        <div class="quiz-reference"><b>案例原文</b><span>${escapeHtml(item.expression)}</span></div>
-        <a href="#${escapeHtml(item.glossaryId)}" class="quiz-glossary-link">去词条看详细分析 ↗</a>
+        <strong>${selected === item.answer ? (mode === "viewpoint" ? "Correct" : "答对了") : (mode === "viewpoint" ? "Review this idea" : "再看看这个判断")}</strong><p>${escapeHtml(item.explanation)}</p>
+        ${mode === "viewpoint" ? "" : `<div class="quiz-reference"><b>案例表达</b><span>${escapeHtml(item.expression)}</span></div>`}
+        <a href="#${escapeHtml(item.caseId)}" class="quiz-case-link">${mode === "viewpoint" ? "Read the full case ↗" : "查看完整案例分析 ↗"}</a>
       </div>` : "";
     quizPanel.innerHTML = `
-      <div class="quiz-progress"><button type="button" class="quiz-back" data-quiz-modes>← 选择模式</button><span>${escapeHtml(set.title)} · ${index + 1} / ${total}</span></div>
+      <div class="quiz-progress"><button type="button" class="quiz-back" data-quiz-modes>← ${mode === "viewpoint" ? "Choose mode" : "选择模式"}</button><span>${escapeHtml(set.title)} · ${index + 1} / ${total}</span></div>
       <div class="quiz-progress-track"><i style="width:${Math.round((index + 1) / total * 100)}%"></i></div>
-      <div class="quiz-question"><span class="section-index">第 ${index + 1} 题</span><p class="quiz-expression">${escapeHtml(item.expression)}</p><h3>${escapeHtml(item.question)}</h3>
+      <div class="quiz-question"><span class="section-index">${mode === "viewpoint" ? `QUESTION ${index + 1}` : `第 ${index + 1} 题`}</span><p class="quiz-expression">${escapeHtml(item.expression)}</p><h3>${escapeHtml(item.question)}</h3>
+        ${chineseSupport}
         <fieldset ${answered ? "disabled" : ""}><legend class="visually-hidden">选择一个答案</legend>${options}</fieldset>
         ${feedback}
-        <div class="quiz-actions">${answered ? '<button type="button" class="button button-primary" data-quiz-next>下一题 →</button>' : '<button type="button" class="button button-primary" data-quiz-submit disabled>提交答案 <span>→</span></button>'}</div>
+        <div class="quiz-actions">${answered ? `<button type="button" class="button button-primary" data-quiz-next>${mode === "viewpoint" ? "Next question →" : "下一题 →"}</button>` : `<button type="button" class="button button-primary" data-quiz-submit disabled>${mode === "viewpoint" ? "Submit answer" : "提交答案"} <span>→</span></button>`}</div>
       </div>`;
 
     quizPanel.querySelectorAll('input[name="quiz-answer"]').forEach((input) => input.addEventListener("change", () => {
@@ -90,11 +102,7 @@
   }
 
   function start(nextMode) {
-    if (!quizData[nextMode]) {
-      quizPanel.hidden = false;
-      quizPanel.innerHTML = '<p class="quiz-error">题目正在加载，请稍等片刻再开始。</p>';
-      return;
-    }
+    if (!quizData[nextMode]) return;
     mode = nextMode;
     index = 0;
     score = 0;

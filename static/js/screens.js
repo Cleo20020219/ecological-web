@@ -6,11 +6,10 @@
   const labels = {
     home: "主菜单",
     history: "历史脉络",
-    cases: "双语案例",
-    library: "案例词汇库",
+    cases: "案例剖析",
+    strategies: "策略归纳",
     transparency: "过程透明",
     challenge: "生态闯关",
-    method: "研究方法"
   };
   let current = "home";
 
