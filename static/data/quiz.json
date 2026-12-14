@@ -1,0 +1,82 @@
+{
+  "viewpoint": {
+    "title": "Ecological viewpoints",
+    "intro": "Read the case and choose the viewpoint it expresses.",
+    "questions": [
+      {
+        "id": "view-01",
+        "caseId": "vp-01",
+        "expression": "Protecting the eco-environment equates to protecting productive forces; improving the eco-environment equates to enhancing productive forces.",
+        "sourceZh": "保护生态环境就是保护生产力，改善生态环境就是发展生产力。",
+        "question": "What relationship does this statement present between ecological protection and productive forces?",
+        "questionZh": "这句话呈现了生态保护与生产力之间怎样的关系？",
+        "options": [
+          "Protecting and improving the eco-environment are linked to protecting and developing productive forces.",
+          "Environmental protection must stop all productive activity.",
+          "Only manufacturing and foreign trade can protect nature."
+        ],
+        "optionsZh": [
+          "保护和改善生态环境与保护和发展生产力相联系。",
+          "生态保护必须停止一切生产活动。",
+          "只有制造业和对外贸易才能保护自然。"
+        ],
+        "answer": 0,
+        "explanation": "The parallel clauses link protecting the eco-environment with protecting productive forces, and improving it with enhancing productive forces.",
+        "explanationZh": "两组并列句分别把保护生态环境与保护生产力、改善生态环境与发展生产力联系起来。"
+      },
+      {
+        "id": "view-02",
+        "caseId": "vp-02",
+        "expression": "A good eco-environment is the shared wealth of the people, a fair public product, and the most inclusive form of public wellbeing.",
+        "sourceZh": "良好生态环境是人民群众的共有财富，是最公平的公共产品、最普惠的民生福祉。",
+        "question": "How does this statement evaluate a good eco-environment?",
+        "questionZh": "这句话怎样评价良好生态环境？",
+        "options": [
+          "As a shared public good connected to people's wellbeing.",
+          "As private wealth reserved for a small group.",
+          "As valuable only when it can be sold."
+        ],
+        "optionsZh": [
+          "它是与人民福祉相连的共有公共财富。",
+          "它是少数人专有的私人财富。",
+          "它只有能够出售时才有价值。"
+        ],
+        "answer": 0,
+        "explanation": "The case describes the eco-environment as shared wealth, a public product, and a form of public wellbeing, expressing a positive evaluation.",
+        "explanationZh": "案例把生态环境称为共有财富、公共产品和民生福祉，整体是正面评价。"
+      }
+    ]
+  },
+  "translation": {
+    "title": "翻译学习",
+    "intro": "观察译词和表达方式，判断它们怎样呈现原文的立场和意象。",
+    "questions": [
+      {
+        "id": "trans-01",
+        "caseId": "idiom-01",
+        "expression": "“金山银山” → “invaluable assets”",
+        "question": "把“金山银山”译为 “invaluable assets”，主要做了什么处理？",
+        "options": [
+          "把具象的金银意象转成价值概念，使经济价值判断更直接。",
+          "完整保留原文的山水对仗和视觉画面。",
+          "删去句子中的价值判断，只留下自然景物。"
+        ],
+        "answer": 0,
+        "explanation": "案例观察指出，译文没有直译 gold and silver mountains，而以 invaluable assets 概括价值；这让观点更直接，但减弱了原文的对仗和形象冲击。"
+      },
+      {
+        "id": "trans-02",
+        "caseId": "idiom-04",
+        "expression": "“头痛医头、脚痛医脚” → “stopgap measures”",
+        "question": "译文舍弃身体意象后，怎样保留原句的批评立场？",
+        "options": [
+          "用 stopgap measures 点明临时、权宜补救的性质。",
+          "保留“头痛”和“脚痛”的身体对举。",
+          "把批评转成对临时措施的正面赞扬。"
+        ],
+        "answer": 0,
+        "explanation": "stopgap measures 没有保留身体意象和对仗，但直接概括了原文批评的临时、片面做法，保留了反对短期补救的立场。"
+      }
+    ]
+  }
+}

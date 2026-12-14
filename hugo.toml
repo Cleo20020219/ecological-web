@@ -1,0 +1,39 @@
+baseURL = 'https://example.org/'
+locale = 'zh-CN'
+title = '生态发展话语英译的表达策略与传播呈现'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  description = '以《习近平谈治国理政》中的观点性表达和四字格为例，观察生态发展话语的英译表达策略与传播呈现。'
+  projectLabel = '交互式双语学习网页 · 阶段性雏形'
+
+[menus]
+  [[menus.main]]
+    name = '案例剖析'
+    url = '#screen-cases'
+    weight = 1
+  [[menus.main]]
+    name = '策略归纳'
+    url = '#screen-strategies'
+    weight = 2
+  [[menus.main]]
+    name = '生态闯关'
+    url = '#screen-challenge'
+    weight = 3
+  [[menus.main]]
+    name = '历史脉络'
+    url = '#screen-history'
+    weight = 4
+  [[menus.main]]
+    name = '过程透明'
+    url = '#screen-transparency'
+    weight = 5
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true

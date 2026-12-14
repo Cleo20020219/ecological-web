@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="page-wrap wrap">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot"></span>{{ .Params.kicker | default "PROJECT NOTES" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-deck">{{ . }}</p>{{ end }}
+  </header>
+  <div class="page-body">{{ .Content }}</div>
+</article>
+{{ end }}

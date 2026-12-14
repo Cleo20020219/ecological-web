@@ -1,0 +1,268 @@
+{{ define "main" }}
+<nav class="screen-return wrap" data-screen-return hidden aria-label="专题页面导航"><button type="button" data-open-screen="home">← 主菜单</button><span id="screen-label">专题</span></nav>
+
+<section class="hero wrap" id="top" data-screen="home">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-dot"></span>{{ .Site.Params.projectLabel }}</p>
+    <h1>生态发展话语英译的<br><em>表达策略与传播呈现</em></h1>
+    <p class="hero-subtitle">以《习近平谈治国理政》中的观点性表达和四字格为例</p>
+    <p class="hero-intro">以观点性表达和四字格为切口，细读立场、情感与意象怎样进入英译；再从案例中归纳可复用的翻译方法。</p>
+    <div class="hero-actions"><button class="button button-primary" type="button" data-open-screen="cases">进入案例剖析 <span>→</span></button><button class="text-link" type="button" data-open-screen="transparency">查看研究过程 <span>↗</span></button></div>
+    <p class="work-translation-note">项目英文标题如需使用，将以实际选用英文版封面与版权页为准。</p>
+  </div>
+  <div class="hero-art" aria-label="以植物线条呈现生态与语言交汇的抽象图形" role="img">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-stem"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+    <span class="art-word art-word-cn">生态</span><span class="art-word art-word-en">ecology</span>
+    <span class="art-caption">LANGUAGE / LANDSCAPE</span>
+  </div>
+  <div class="hero-side-note">研究对象<br><span>中英平行语料 · 观点性表达 · 四字格</span></div>
+</section>
+
+<section class="home-menu-section wrap" data-screen="home" aria-labelledby="home-menu-title">
+  <div class="section-heading"><div><p class="section-index">项目主线</p><h2 id="home-menu-title">从案例读立场，再归纳方法</h2></div><p>重点看观点性表达与四字格的对外翻译。点击进入专题画面，随时可以返回主菜单。</p></div>
+  <div class="home-menu-grid">
+    <button class="home-menu-card home-menu-primary" type="button" data-open-screen="cases"><span>01 / CORE CASES</span><strong>观点与四字格案例</strong><small>逐条看原文、英译、立场信号和完整翻译观察。</small><b>进入案例剖析 ↗</b></button>
+    <button class="home-menu-card" type="button" data-open-screen="strategies"><span>02 / REUSABLE METHODS</span><strong>从案例归纳策略</strong><small>把案例观察整理为可复用的翻译处理思路，并标明适用条件与取舍。</small><b>查看策略归纳 ↗</b></button>
+    <button class="home-menu-card home-menu-game" type="button" data-open-screen="challenge"><span>03 / ECO CHALLENGE</span><strong>生态闯关</strong><small>面向传播端的轻量互动：理解观点，观察译词与语气。</small><b>开始闯关 ↗</b></button>
+    <button class="home-menu-card" type="button" data-open-screen="history"><span>04 / CONTEXT</span><strong>历史脉络</strong><small>作为辅助背景，沿概念线索阅读材料，不代替案例分析。</small><b>进入背景 ↗</b></button>
+    <button class="home-menu-card" type="button" data-open-screen="transparency"><span>05 / PROCESS</span><strong>过程透明</strong><small>说明案例来源、筛选理由、提取工具与核验步骤。</small><b>查看过程 ↗</b></button>
+  </div>
+</section>
+
+<section class="process-band" data-screen="home" aria-labelledby="process-title">
+  <div class="wrap process-content">
+    <div><p class="section-index">研究流程</p><h2 id="process-title">从语料到传播</h2></div>
+    <ol class="process-list" aria-label="点击查看研究流程">
+      {{ range hugo.Data.process.steps }}
+      <li><details class="process-fold"><summary><span>{{ .number }}</span><strong>{{ .shortTitle }}</strong><small>{{ .teaser }}</small></summary><div class="process-fold-content"><p>{{ .description }}</p><small>需要记录：{{ .record }}</small><a href="#transparency">查看过程记录 ↗</a></div></details></li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+
+<section class="intro-band" id="question" data-screen="home">
+  <div class="wrap intro-grid">
+    <p class="section-index">研究问题</p>
+    <div><h2>译文如何表达意义、<br>立场与文化意涵？</h2></div>
+    <p class="intro-body">本项目重点观察：原文的判断、评价、倡议、警示及四字格意象，如何在英文译文中被保留、展开、压缩或调整；再将具体观察归纳为有条件、可复用的翻译思路。</p>
+  </div>
+</section>
+
+
+
+<section class="timeline-section wrap" id="background" data-screen="history">
+  <div class="section-heading">
+    <div><p class="section-index">01 / 背景脉络</p><h2>先理解概念从哪里来</h2></div>
+    <p>点选一条脉络，阅读背景引文、引导问题和来源。版本与页码仍按待核验状态标注。</p>
+  </div>
+  <div class="thread-picker" role="group" aria-label="选择一条历史线索">
+    {{ range $i, $thread := hugo.Data.background }}
+    <button type="button" class="thread-option" data-thread-option onclick="window.selectEcoThread(this)"
+      data-thread-id="{{ $thread.threadId }}" data-period="{{ $thread.period }}" data-title="{{ $thread.title }}"
+      data-summary="{{ $thread.summary }}" data-question="{{ $thread.guidingQuestion }}"
+      data-quote-en="{{ $thread.quoteEn }}" data-quote-zh="{{ $thread.quoteZh }}"
+      data-source="{{ $thread.sourceName }}" data-source-url="{{ $thread.sourceUrl }}"
+      data-source-link-label="{{ $thread.sourceLinkLabel }}" data-source-url-secondary="{{ $thread.sourceUrlSecondary }}"
+      data-source-link-secondary-label="{{ $thread.sourceLinkSecondaryLabel }}"
+      data-status="{{ $thread.status }}" data-case-ids="{{ delimit $thread.relatedCaseIds "," }}"
+      aria-pressed="false">
+      <span>{{ $thread.period }}</span><strong>{{ $thread.title }}</strong><small>选择线索 ↗</small>
+    </button>
+    {{ end }}
+  </div>
+  <article class="thread-focus" id="thread-focus" aria-live="polite">
+    <div class="thread-focus-main">
+      <div class="thread-focus-top"><span id="thread-period">交互阅读</span><span class="status-pill" id="thread-status">选择线索</span></div>
+      <h3 id="thread-title">从一条历史线索进入</h3>
+      <p id="thread-summary">点击上方任一线索，查看它对应的背景介绍、阅读问题和已核验的关联案例。</p>
+      <div class="thread-quote" id="thread-quote" hidden>
+        <div><small>原文 / English</small><p id="thread-quote-en"></p></div>
+        <div><small>中文对照</small><p id="thread-quote-zh"></p></div>
+      </div>
+      <div class="thread-question"><small>带着这个问题读</small><strong id="thread-question">选择线索后，这里会显示对应的研究问题。</strong></div>
+      <div class="background-source"><small>来源</small><span id="thread-source">选择线索后显示来源记录</span><a id="thread-source-link" href="#" target="_blank" rel="noopener" hidden>打开来源 ↗</a><a id="thread-source-link-secondary" href="#" target="_blank" rel="noopener" hidden>补充来源 ↗</a></div>
+    </div>
+    <div class="thread-case-link">
+      <span class="section-index">线索 → 案例</span>
+      <strong id="thread-case-count">尚未选择线索</strong>
+      <p id="thread-case-message">选择线索后阅读双语背景引文和对应问题。案例关联关系待核验，背景线索目前作为阅读参照。</p>
+      <a href="#cases" id="thread-case-anchor" hidden>查看候选案例 <span>↓</span></a>
+    </div>
+  </article>
+  <p class="thread-reset-row"><button type="button" id="clear-thread-filter" onclick="window.resetEcoThread()" hidden>取消这条线索筛选</button></p>
+</section>
+
+<section class="cases-section" id="cases" data-screen="cases">
+  <div class="wrap">
+    <div class="section-heading">
+      <div><p class="section-index">01 / 核心研究对象</p><h2>观点与四字格怎样表达立场</h2></div>
+      <p>完整保留案例材料中的翻译观察。现有 9 条是候选样本，不代表已穷尽语料；出处与英译版本仍待核验。</p>
+    </div>
+    <div class="case-selection-note"><strong>为什么选这些案例？</strong><p>优先选取立场信号较清楚、且中英表达之间存在可讨论处理的句段：观点表达覆盖判断、评价、倡议和警示；四字格覆盖自然意象、价值判断、褒贬色彩与成语隐喻。这样便于从“原文态度—译文措辞—表达效果”逐步归纳方法。当前案例来自小组已整理材料；候选语料总量和最终筛选标准尚待补齐，因此这里不把 9 条说成全部样本。</p></div>
+    <div class="case-tools" role="search">
+      <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">搜索案例</span><input id="case-search" type="search" placeholder="搜索主题、词语或分析内容" autocomplete="off"></label>
+    <div class="filter-group" role="group" aria-label="筛选案例类别">
+        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>9</span></button>
+        <button class="filter-button" type="button" data-filter="viewpoint" aria-pressed="false">观点性表达 <span>4</span></button>
+        <button class="filter-button" type="button" data-filter="four-character" aria-pressed="false">四字格 / 成语 <span>5</span></button>
+      </div>
+    </div>
+    <div class="stance-lens" role="group" aria-label="按立场和情感倾向筛选">
+      <span>立场透镜</span>
+      <button type="button" class="is-active" data-stance-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-stance-filter="positive" aria-pressed="false"><i class="stance-dot positive-dot"></i>正向判断 / 评价 / 倡议</button>
+      <button type="button" data-stance-filter="negative" aria-pressed="false"><i class="stance-dot negative-dot"></i>警示 / 批评</button>
+    </div>
+    <p class="stance-lens-note">筛选后，卡片会以绿色标出正向立场信号，以陶土色标出警示或批评信号；颜色用于辅助识别，文字标签保留判断依据。</p>
+    <div class="reading-mode" role="group" aria-label="选择案例阅读方式">
+      <span>阅读方式</span>
+      <button type="button" data-reading-mode="compare" aria-pressed="true" class="is-active">中英对照</button>
+      <button type="button" data-reading-mode="chinese" aria-pressed="false">只看中文</button>
+      <button type="button" data-reading-mode="english" aria-pressed="false">只看英文</button>
+      <span id="reading-mode-status" class="reading-mode-status" aria-live="polite">当前：中英对照</span>
+    </div>
+    <p id="case-count" class="case-count" aria-live="polite">当前显示 9 条候选案例 · 全部待逐条核验</p>
+    <div class="case-grid" id="case-list" data-reading-mode="compare">
+      {{ range hugo.Data.cases }}
+      <article class="case-card" id="{{ .id }}" data-case data-case-id="{{ .id }}" data-verification-status="{{ .verificationStatus }}" data-category="{{ .category }}" data-tone="{{ .tone }}" data-search="{{ delimit (slice .categoryLabel .theme .chineseOriginal .publishedEnglish .function .stanceOrTone .translationObservation .readerNote .selectionReason) " " }}">
+        <div class="case-topline"><span class="case-id">{{ .categoryLabel }} / {{ .number }}{{ with .expressionType }} · {{ . }}{{ end }}</span><span class="status-pill">{{ .verificationStatus }}</span></div>
+        <div class="case-theme"><span>主题</span><strong>{{ .theme }}</strong></div>
+        <div class="case-pair">
+          <div class="quote-panel"><small>中文原文</small><p>{{ if .focusExpression }}{{ $parts := split .chineseOriginal .focusExpression }}{{ if gt (len $parts) 1 }}{{ index $parts 0 }}<strong class="marked-idiom">{{ .focusExpression }}</strong>{{ index $parts 1 }}{{ else }}{{ .chineseOriginal }}{{ end }}{{ else }}{{ .chineseOriginal }}{{ end }}</p></div>
+          <div class="quote-panel quote-english"><small>材料所列英文译文（待核）</small><p>{{ .publishedEnglish }}</p></div>
+        </div>
+        <div class="case-polarity case-polarity-{{ .tone }}"><span>{{ .toneLabel }}</span><small>立场信号</small>{{ range .toneSignals }}<b>{{ . }}</b>{{ end }}</div>
+        <p class="case-selection-reason"><b>入选角度</b>{{ .selectionReason }}</p>
+        <div class="case-analysis">
+          <div><small>表达功能</small><span>{{ .function }}</span></div>
+          <div><small>立场 / 语气</small><span>{{ .stanceOrTone }}</span></div>
+          <div class="translation-observation"><small>完整翻译观察｜立场、情感与语气</small><span>{{ .translationObservation }}</span></div>
+        </div>
+        <p class="reader-note"><b>读者提示</b>{{ .readerNote }}</p>
+        <details class="source-details"><summary>出处与版本信息 <span>+</span></summary>
+          <dl><dt>来源</dt><dd>{{ .sourceTitle }}</dd><dt>版本</dt><dd>{{ .edition }}</dd><dt>篇章</dt><dd>{{ .chapter }}</dd><dt>页码</dt><dd>{{ .page }}</dd><dt>在线参考</dt><dd>{{ if .sourceUrl }}<a href="{{ .sourceUrl }}" target="_blank" rel="noopener">{{ .sourceLinkLabel | default "打开来源 ↗" }}</a>{{ else }}在线参考暂缓：来源链接待重新核验{{ end }}{{ if .sourceUrlSecondary }}<br><a href="{{ .sourceUrlSecondary }}" target="_blank" rel="noopener">{{ .sourceLinkSecondaryLabel | default "补充来源 ↗" }}</a>{{ end }}</dd></dl>
+        </details>
+      </article>
+      {{ end }}
+    </div>
+    <div id="case-empty" class="empty-state" hidden><span aria-hidden="true">⌕</span><strong id="case-empty-title">没有匹配的案例</strong><p id="case-empty-message">试试其他关键词，或切换案例类别。</p></div>
+  </div>
+</section>
+
+<section class="challenge-section" id="challenge" data-screen="challenge">
+  <div class="wrap">
+    <div class="section-heading"><div><p class="section-index">03 / 传播互动 · ECO CHALLENGE</p><h2>读懂观点，再看译法</h2></div><p>闯关是面向读者的传播端体验，与案例分析和策略归纳相互补充。题目根据当前案例卡编写，英译及出处尚待原书核验。</p></div>
+    <div class="challenge-note"><strong>轻量演示版</strong><span>两种模式各 2 题，不计时、不排名。题目用来展示互动形式，后续可随核验后的案例扩充。</span></div>
+    <div class="challenge-modes" id="challenge-modes">
+      <button type="button" class="challenge-mode" data-start-quiz="viewpoint"><span>MODE 01</span><strong>生态观点了解</strong><small>读一段案例，判断它表达怎样的生态发展观点。</small><b>开始这一组 →</b></button>
+      <button type="button" class="challenge-mode" data-start-quiz="translation"><span>MODE 02</span><strong>翻译学习</strong><small>观察译词、语气和表达方式，理解译文为什么这样处理。</small><b>开始这一组 →</b></button>
+    </div>
+    <div class="quiz-panel" id="quiz-panel" hidden aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="transparency-section" id="transparency" data-screen="transparency">
+  <div class="wrap">
+    <div class="section-heading">
+      <div><p class="section-index">03 / 过程透明</p><h2>每个案例，都能找到来路</h2></div>
+      <p>记录语料如何检索、提取、对照和核验。检索日志补齐前，不把候选材料写成研究结果。</p>
+    </div>
+    <div class="transparency-status">
+      {{ $verifiedCases := where hugo.Data.cases "verificationStatus" "已核验" }}
+      <div><span>已核验案例</span><strong>{{ len $verifiedCases }}</strong></div>
+      <div><span>当前候选案例</span><strong>{{ len hugo.Data.cases }}</strong></div>
+      <p>其中 4 条观点性表达、5 条四字格 / 成语，来自小组当前提交的案例材料；不是完整候选语料总量，后续按确定的版本和筛选标准补录。</p>
+    </div>
+    <div class="process-steps">
+      {{ range hugo.Data.process.steps }}
+      <article class="process-step">
+        <span class="step-number">{{ .number }}</span>
+        <div><p class="step-status">{{ .status }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p><small>过程记录：{{ .record }}</small></div>
+      </article>
+      {{ end }}
+    </div>
+    <div class="transparency-details">
+      <article class="transparency-card">
+        <p class="eyebrow">检索与提取工具</p>
+        <h3>{{ hugo.Data.process.tools.title }}</h3>
+        <p>{{ hugo.Data.process.tools.guidance }}</p>
+        <div class="log-field"><b>本项目实际使用工具 / 版本</b><span>{{ hugo.Data.process.tools.actual }}</span></div>
+        <div class="log-field"><b>检索词、日期与范围</b><span>{{ hugo.Data.process.tools.searchLog }}</span></div>
+      </article>
+      <article class="transparency-card ai-disclosure">
+        <p class="eyebrow">AI 使用说明</p>
+        <h3>辅助搭建页面，研究材料回到原始文本</h3>
+        <p>{{ hugo.Data.process.ai.disclosure }}</p>
+        <div class="ai-boundary"><b>记录原则</b><span>{{ hugo.Data.process.ai.recordRule }}</span></div>
+      </article>
+    </div>
+    <p class="transparency-footnote">每条案例只有在中文原文、正式英文译文、版本与篇章页码完成核对后，才可将状态改为“已核验”。未核验材料只作为候选或待录入项展示。</p>
+  </div>
+</section>
+
+<section class="strategy-section wrap" id="strategies" data-screen="strategies">
+  <div class="section-heading">
+    <div><p class="section-index">02 / 可复用翻译策略</p><h2>从观察走向方法</h2></div>
+    <p>下面是依据现有案例材料归纳的工作假设，逐条附适用情形和表达取舍；核对正式版本后再定稿。</p>
+  </div>
+  <div class="strategy-grid">
+    {{ range hugo.Data.strategies }}
+    <article class="strategy-card"><div class="strategy-card-head"><span>{{ .number }}</span><span class="status-pill">{{ .status }}</span></div><h3>{{ .title }}</h3><p class="strategy-rule">{{ .rule }}</p><dl><dt>适用情形</dt><dd>{{ .whenToUse }}</dd><dt>操作思路</dt><dd>{{ .howToApply }}</dd><dt>表达取舍</dt><dd>{{ .tradeoff }}</dd><dt>案例依据</dt><dd>{{ range $i, $id := .caseIds }}{{ if $i }}、{{ end }}<a href="#{{ $id }}">{{ $id }}</a>{{ end }}</dd></dl></article>
+    {{ end }}
+  </div>
+</section>
+
+<script>
+  window.selectEcoThread = function (button) {
+    const text = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value || ""; };
+    document.querySelectorAll("[data-thread-option]").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+      const hint = item.querySelector("small");
+      if (hint) hint.textContent = selected ? "正在阅读 · 已选中" : "选择线索 ↗";
+    });
+    text("thread-period", button.dataset.period || "历史线索");
+    text("thread-status", button.dataset.status || "背景参考");
+    text("thread-title", button.dataset.title);
+    text("thread-summary", button.dataset.summary);
+    text("thread-question", button.dataset.question);
+    text("thread-source", button.dataset.source || "来源待补");
+    text("thread-quote-en", button.dataset.quoteEn);
+    text("thread-quote-zh", button.dataset.quoteZh);
+    const quote = document.getElementById("thread-quote");
+    if (quote) quote.hidden = !button.dataset.quoteEn && !button.dataset.quoteZh;
+    [["thread-source-link", "sourceUrl", "sourceLinkLabel", "打开来源 ↗"], ["thread-source-link-secondary", "sourceUrlSecondary", "sourceLinkSecondaryLabel", "补充来源 ↗"]].forEach(([id, urlKey, labelKey, fallback]) => {
+      const link = document.getElementById(id);
+      if (!link) return;
+      link.href = button.dataset[urlKey] || "#";
+      link.hidden = !button.dataset[urlKey];
+      link.textContent = button.dataset[labelKey] || fallback;
+    });
+    const clear = document.getElementById("clear-thread-filter");
+    if (clear) clear.hidden = false;
+    window.dispatchEvent(new CustomEvent("eco:thread-select", { detail: { caseIds: (button.dataset.caseIds || "").split(",").filter(Boolean) } }));
+  };
+  window.resetEcoThread = function () {
+    document.querySelectorAll("[data-thread-option]").forEach((item) => {
+      item.classList.remove("is-active");
+      item.setAttribute("aria-pressed", "false");
+      const hint = item.querySelector("small");
+      if (hint) hint.textContent = "选择线索 ↗";
+    });
+    const text = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
+    text("thread-period", "交互阅读"); text("thread-status", "选择线索"); text("thread-title", "从一条历史线索进入");
+    text("thread-summary", "点击上方任一线索，查看它对应的背景介绍、阅读问题和已核验的关联案例。");
+    text("thread-question", "选择线索后，这里会显示对应的研究问题。"); text("thread-source", "选择线索后显示来源记录");
+    text("thread-quote-en", ""); text("thread-quote-zh", "");
+    const quote = document.getElementById("thread-quote"); if (quote) quote.hidden = true;
+    ["thread-source-link", "thread-source-link-secondary", "thread-case-anchor"].forEach((id) => { const node = document.getElementById(id); if (node) { node.hidden = true; node.href = "#"; } });
+    const clear = document.getElementById("clear-thread-filter"); if (clear) clear.hidden = true;
+    window.dispatchEvent(new CustomEvent("eco:thread-clear"));
+  };
+</script>
+<script src="{{ "js/screens.js" | relURL }}?v=20261214-1" defer></script>
+<script src="{{ "js/cases.js" | relURL }}?v=20261214-1" defer></script>
+<script src="{{ "js/learning.js" | relURL }}?v=20261214-1" defer></script>
+{{ end }}
