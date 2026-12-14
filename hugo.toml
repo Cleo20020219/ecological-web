@@ -6,28 +6,28 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   description = '以《习近平谈治国理政》中的观点性表达和四字格为例，观察生态发展话语的英译表达策略与传播呈现。'
-  projectLabel = '研究型双语网页 · 阶段性雏形'
+  projectLabel = '交互式双语学习网页 · 阶段性雏形'
 
 [menus]
   [[menus.main]]
-    name = '研究脉络'
-    url = '#background'
+    name = '历史脉络'
+    url = '#screen-history'
     weight = 1
   [[menus.main]]
-    name = '双语案例'
-    url = '#cases'
+    name = '案例词库'
+    url = '#screen-cases'
     weight = 2
   [[menus.main]]
-    name = '策略与词典'
-    url = '#strategies'
+    name = '翻译与词典'
+    url = '#screen-library'
     weight = 3
   [[menus.main]]
     name = '过程透明'
-    url = '#transparency'
+    url = '#screen-transparency'
     weight = 4
   [[menus.main]]
-    name = '研究方法'
-    url = '#method'
+    name = '生态闯关'
+    url = '#screen-challenge'
     weight = 5
 
 [caches]

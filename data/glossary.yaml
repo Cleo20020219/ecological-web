@@ -1,0 +1,68 @@
+- id: vocab-vp-01
+  expression: "保护生态环境就是保护生产力，改善生态环境就是发展生产力"
+  english: "productive forces · equates to · enhancing"
+  category: viewpoint
+  categoryLabel: "观点性表达 · 案例 01"
+  sourceText: "保护生态环境就是保护生产力，改善生态环境就是发展生产力。"
+  sourceTranslation: "Protecting the eco-environment equates to protecting productive forces; improving the eco-environment equates to enhancing productive forces."
+  contextMeaning: "句子把保护、改善生态环境分别与保护、发展生产力联系起来，构成两组并列判断。"
+  stanceOrImage: "肯定性的政策判断；以“就是”建立明确的价值关联。"
+  translationChoice: "译文两次使用 equates to 表示对应关系，并以 enhancing productive forces 对应“发展生产力”。"
+  strategyRationale: "平行句式让两组判断结构清晰。此处分析描述材料中的形式对应；enhancing 的具体语义效果需结合正式版本和上下文再核。"
+  caseId: "vp-01"
+  relatedQuestionIds: ["view-01", "trans-01"]
+  sourceTitle: "所附案例卡标注《习近平谈治国理政》第三卷；SCIO 页面作英译参考。"
+  sourceUrl: "https://english.scio.gov.cn/m/featured/chinakeywords/2023-03/20/content_85178603.htm"
+  page: "待核对"
+  status: "案例与英译待核验"
+- id: vocab-vp-03
+  expression: "人与自然是生命共同体"
+  english: "a community of life"
+  category: viewpoint
+  categoryLabel: "观点性表达 · 案例 03"
+  sourceText: "人与自然是生命共同体，人类必须尊重自然、顺应自然、保护自然。"
+  sourceTranslation: "Man and nature form a community of life; we, as human beings, must respect nature, follow its ways, and protect it."
+  contextMeaning: "把人与自然放在相互联系的整体关系中，并进一步提出尊重、顺应、保护自然的行动要求。"
+  stanceOrImage: "“共同体”呈现整体关系；“必须”与三个并列动词形成明确倡议。"
+  translationChoice: "community of life 对应“生命共同体”；must 保留“必须”的要求语气；follow its ways 对应“顺应自然”。"
+  strategyRationale: "名词短语保留共同体意象，后续并列动词维持行动顺序。以上对照依据所附案例材料，正式版本和语境仍需核对。"
+  caseId: "vp-03"
+  relatedQuestionIds: ["view-02", "trans-02"]
+  sourceTitle: "《习近平在中国共产党第十九次全国代表大会上的报告》第九部分；国家民委网站双语报告作参考。"
+  sourceUrl: "https://www.neac.gov.cn/seac/c103372/202201/1156519.shtml"
+  page: "待核对"
+  status: "案例与英译待核验"
+- id: vocab-idiom-03
+  expression: "追根溯源"
+  english: "identify the root causes"
+  category: four-character
+  categoryLabel: "四字格 · 案例 07"
+  sourceText: "要从生态系统整体性和流域系统性出发，追根溯源、系统治疗，防止头痛医头、脚痛医脚。"
+  sourceTranslation: "We must take a holistic and systematic view of the ecosystem and the Yangtze River Basin, identify the root causes of existing problems, carry out systematic protection and restoration, and avoid any resort to stopgap measures."
+  contextMeaning: "要求治理从问题源头着手，而不是只处理表面症状。"
+  stanceOrImage: "四字格以“根源”构成形象表达，与后文反对局部补救相呼应。"
+  translationChoice: "译文用 identify the root causes of existing problems 展开表达，明确补出“问题”这一对象。"
+  strategyRationale: "把凝练的汉语表达展开为英语动词短语，可让行动和对象更直接；与后面的 stopgap measures 共同呈现系统治理和反对权宜补救的关系。"
+  caseId: "idiom-03"
+  relatedQuestionIds: ["trans-01", "trans-02"]
+  sourceTitle: "习近平在全面推动长江经济带发展座谈会上的讲话；应急管理部网页所载中文原文。"
+  sourceUrl: "https://www.mem.gov.cn/xw/ztzl/xxzl/202011/t20201116_371779.shtml"
+  page: "待核对"
+  status: "案例与英译待核验"
+- id: vocab-idiom-05
+  expression: "休养生息"
+  english: "rehabilitation"
+  category: four-character
+  categoryLabel: "四字格 · 案例 09"
+  sourceText: "要推动草原森林河流湖泊休养生息……"
+  sourceTranslation: "We should promote the rehabilitation of grasslands, forests, rivers, and lakes..."
+  contextMeaning: "以“休养生息”描写草原、森林、河流、湖泊获得恢复的过程。"
+  stanceOrImage: "把自然生态写成能够恢复、需要休养的生命系统，语气积极而温和。"
+  translationChoice: "案例所列英文使用 rehabilitation，集中表达恢复、修复的目标。"
+  strategyRationale: "译词传达修复方向，但是否完整保留原文“休养生息”的生命意象，需要结合正式译本和上下文判断。"
+  caseId: "idiom-05"
+  relatedQuestionIds: ["trans-02"]
+  sourceTitle: "案例卡标注《习近平谈治国理政》第四卷；福建省政府所载《十四五规划纲要》英译仅作近似措辞参考。"
+  sourceUrl: "https://wb.fj.gov.cn/English/usefulinformation/NewInitiatives/202108/t20210809_5666236.htm"
+  page: "待核对"
+  status: "卷次与英译待核验"

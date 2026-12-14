@@ -1,12 +1,12 @@
 <header class="site-header">
-  <a class="brand" href="{{ .Site.Home.RelPermalink }}" aria-label="返回首页">
+  <a class="brand" href="{{ .Site.Home.RelPermalink }}#screen-home" data-open-screen="home" aria-label="返回主菜单">
     <span class="brand-mark">E<span>·</span>D</span>
     <span class="brand-copy"><strong>生态发展话语</strong><small>ENGLISH TRANSLATION</small></span>
   </a>
   <nav class="site-nav" aria-label="主导航">
     {{ range .Site.Menus.main }}
-      <a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
+      <button type="button" data-open-screen="{{ strings.TrimPrefix "#screen-" .URL }}" aria-pressed="false">{{ .Name }}</button>
     {{ end }}
   </nav>
-  <a class="header-index" href="{{ .Site.Home.RelPermalink }}#question">研究问题 <span>↗</span></a>
+  <button class="header-index" type="button" data-open-screen="home">主菜单 <span>⌂</span></button>
 </header>

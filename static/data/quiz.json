@@ -1,0 +1,70 @@
+{
+  "viewpoint": {
+    "title": "生态观点了解",
+    "intro": "读完案例，判断这段话表达的主要观点。",
+    "questions": [
+      {
+        "id": "view-01",
+        "caseId": "vp-01",
+        "glossaryId": "vocab-vp-01",
+        "expression": "保护生态环境就是保护生产力，改善生态环境就是发展生产力。",
+        "question": "这句话把生态环境与生产力的关系表达为：",
+        "options": [
+          "生态保护与生产发展彼此关联，保护和改善生态环境也与生产力相连。",
+          "经济增长只能通过制造业和对外贸易实现。",
+          "生态保护应当停止一切生产活动。"
+        ],
+        "answer": 0,
+        "explanation": "原句用两组“就是”分别连接“保护生态环境 / 保护生产力”和“改善生态环境 / 发展生产力”，表达两者相互关联。"
+      },
+      {
+        "id": "view-02",
+        "caseId": "vp-03",
+        "glossaryId": "vocab-vp-03",
+        "expression": "人与自然是生命共同体，人类必须尊重自然、顺应自然、保护自然。",
+        "question": "这段话提出的行动要求是什么？",
+        "options": [
+          "只要保护自然景观，其他人与自然关系无需考虑。",
+          "把人与自然看作相互联系的整体，并尊重、顺应、保护自然。",
+          "优先开发自然资源，再处理生态影响。"
+        ],
+        "answer": 1,
+        "explanation": "“生命共同体”先说明人与自然的整体关系，后面的“必须”及三个并列动词明确提出行动要求。"
+      }
+    ]
+  },
+  "translation": {
+    "title": "翻译学习",
+    "intro": "观察材料中的译词和表达方式，理解它们怎样呈现原文含义。",
+    "questions": [
+      {
+        "id": "trans-01",
+        "caseId": "idiom-03",
+        "glossaryId": "vocab-idiom-03",
+        "expression": "追根溯源 → identify the root causes of existing problems",
+        "question": "译文这样处理，最直接的效果是什么？",
+        "options": [
+          "保留四个汉字的形式，不展开具体含义。",
+          "把凝练表达展开，明确说明要找出问题的根本原因。",
+          "把治理重点改成暂时缓解症状。"
+        ],
+        "answer": 1,
+        "explanation": "译文将“追根溯源”展开为 identify the root causes of existing problems，显化了“找根源”的行动和对象。这里的分析仍需以核对后的正式译本为准。"
+      },
+      {
+        "id": "trans-02",
+        "caseId": "idiom-03",
+        "glossaryId": "vocab-idiom-03",
+        "expression": "头痛医头、脚痛医脚 → avoid any resort to stopgap measures",
+        "question": "译文用 stopgap measures 概括这组形象表达，突出什么？",
+        "options": [
+          "突出临时补救、只处理局部问题的做法，并省去身体部位的对举意象。",
+          "强调头痛和脚痛是生态治理的真实症状。",
+          "保留了原文的身体意象和四字对仗。"
+        ],
+        "answer": 0,
+        "explanation": "案例分析指出，stopgap measures 概括了临时补救的性质，但没有保留“头痛 / 脚痛”的生活化意象与对举形式。"
+      }
+    ]
+  }
+}

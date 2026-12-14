@@ -23,7 +23,9 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 | `data/cases.yaml` | 4 条观点性表达与 5 条四字格案例；均标注来源链接与核验状态 |
 | `data/background.yaml` | 三条历史线索、双语引文、阅读问题及来源链接 |
 | `data/strategies.yaml` | 由案例支持的翻译与传播做法 |
-| `data/terms.yaml` | 10 条双语术语小词典草案，含案例关联与参考来源 |
+| `data/terms.yaml` | 10 条项目概念词条草案 |
+| `data/glossary.yaml` | 4 条案例词条，包含语境、立场、译词选择和分析理由 |
+| `static/data/quiz.json` | 观点理解、翻译学习两种轻量答题模式；每种 2 道演示题 |
 
 每个案例字段包含 `id`、`category`、`theme`、`chineseOriginal`、`publishedEnglish`、`function`、`stanceOrTone`、`translationObservation`、`readerNote`、`sourceTitle`、`edition`、`chapter`、`page`、`sourceUrl`、可选的 `sourceUrlSecondary` 和 `verificationStatus`。当前案例来自项目组提供的案例卡；页面将英文标作“材料所列英文译文（待核）”，避免在核对前误称正式版本。录入前请核对实际采用的中英文版次；没有核对的材料保留“待录入/待核验”，不得把自行翻译的句子标为正式英译。
 
@@ -33,9 +35,11 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 
 ## 页面功能
 
-- 顶部导航跳转到背景、案例、过程透明、策略/词典和方法说明。
+- 首页提供主题菜单；顶部导航可在历史脉络、双语案例、案例词汇库、过程透明与生态闯关之间切换。切换在同一网页画面完成，地址栏 hash 可直接定位专题。
 - 背景区提供三条可切换的历史线索；选择后显示该线索的问题提示，并将案例区筛选为已核验且明确关联的案例。当前案例尚未核验，所以会如实显示暂无关联案例。
 - 9 条案例可按类型筛选，也可搜索主题、原文、译文和分析字段；当前均保留“待核验”状态。
+- 案例词汇库可搜索表达、译词和分析内容，并按观点性表达 / 四字格筛选；词条展开后可跳回对应案例。
+- 生态闯关包含“生态观点了解”与“翻译学习”两种独立模式；逐题提交并即时显示答案解释，完成后可重玩、切换模式或跳回案例。当前各 2 道演示题，无计时、账号或排行榜。
 - 案例区支持中英对照、只看中文、只看英文三种阅读方式。
 - 首页研究流程卡片可点击展开，查看各阶段的具体操作与记录要求。
 - 中英文并排显示，窄屏自动改为上下排列。
@@ -45,6 +49,6 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 
 ## GitHub Pages
 
-项目已包含 `.github/workflows/hugo.yaml`。推送到 `main` 后会由 GitHub Actions 构建并发布；首次使用前，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。Hugo 会在构建时生成 `public/`，该目录已加入 `.gitignore`，无需提交。
+项目已包含 `.github/workflows/hugo.yaml`。推送到 `main` 后会由 GitHub Actions 构建并发布；首次使用前，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。Hugo 会在构建时生成 `public/`，该目录已加入 `.gitignore`，无需提交。使用 `hugo server` 在本地预览时，打开终端提示的地址（默认 `http://localhost:1313/`）。
 
 当前草稿分支另有 `.github/workflows/hugo-check.yaml`，推送到 `codex/**` 分支时只运行构建检查，不会部署网站。
