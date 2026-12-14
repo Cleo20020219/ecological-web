@@ -9,6 +9,8 @@
   const threadButtons = Array.from(document.querySelectorAll("[data-thread-option]"));
   const clearThreadButton = document.querySelector("#clear-thread-filter");
   const sourceLink = document.querySelector("#thread-source-link");
+  const sourceLinkSecondary = document.querySelector("#thread-source-link-secondary");
+  const threadQuote = document.querySelector("#thread-quote");
   const caseAnchor = document.querySelector("#thread-case-anchor");
 
   if (!cards.length || !searchInput || !countLabel || !emptyState) return;
@@ -53,7 +55,7 @@
         : "当前还没有可确认的关联案例。完成来源和译文核验后，再在背景数据中填写关联案例编号。");
       if (caseAnchor) caseAnchor.hidden = visible === 0;
     } else {
-      countLabel.textContent = `当前显示 ${visible} 条规划案例 · 案例内容待项目组录入`;
+      countLabel.textContent = `当前显示 ${visible} 条案例 · 全部待逐条核验`;
       setText("#case-empty-title", "没有匹配的案例");
       setText("#case-empty-message", "试试其他关键词，或切换案例类别。");
     }
@@ -81,9 +83,18 @@
     setText("#thread-summary", button.dataset.summary);
     setText("#thread-question", button.dataset.question);
     setText("#thread-source", button.dataset.source || "来源待补");
+    setText("#thread-quote-en", button.dataset.quoteEn || "");
+    setText("#thread-quote-zh", button.dataset.quoteZh || "");
+    if (threadQuote) threadQuote.hidden = !button.dataset.quoteEn && !button.dataset.quoteZh;
     if (sourceLink) {
       sourceLink.href = button.dataset.sourceUrl || "#";
       sourceLink.hidden = !button.dataset.sourceUrl;
+      sourceLink.textContent = button.dataset.sourceLinkLabel || "打开来源 ↗";
+    }
+    if (sourceLinkSecondary) {
+      sourceLinkSecondary.href = button.dataset.sourceUrlSecondary || "#";
+      sourceLinkSecondary.hidden = !button.dataset.sourceUrlSecondary;
+      sourceLinkSecondary.textContent = button.dataset.sourceLinkSecondaryLabel || "补充来源 ↗";
     }
     if (caseAnchor) caseAnchor.hidden = true;
     if (clearThreadButton) clearThreadButton.hidden = false;
@@ -120,12 +131,19 @@
       setText("#thread-title", "从一条历史线索进入");
       setText("#thread-summary", "点击上方任一线索，查看它对应的背景介绍、阅读问题和已核验的关联案例。");
       setText("#thread-question", "选择线索后，这里会显示对应的研究问题。");
+      setText("#thread-quote-en", "");
+      setText("#thread-quote-zh", "");
+      if (threadQuote) threadQuote.hidden = true;
       setText("#thread-source", "选择线索后显示来源记录");
       setText("#thread-case-count", "尚未选择线索");
       setText("#thread-case-message", "选择线索后，案例区会筛出与之关联且已核验的表达。当前关联清单尚待项目组整理。");
       if (sourceLink) {
         sourceLink.href = "#";
         sourceLink.hidden = true;
+      }
+      if (sourceLinkSecondary) {
+        sourceLinkSecondary.href = "#";
+        sourceLinkSecondary.hidden = true;
       }
       if (caseAnchor) caseAnchor.hidden = true;
       clearThreadButton.hidden = true;

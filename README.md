@@ -20,14 +20,14 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 
 | 文件 | 内容 |
 | --- | --- |
-| `data/cases.yaml` | 4 条观点性表达与 5 条四字格/成语规划位 |
-| `data/background.yaml` | 三张背景卡片及来源字段 |
+| `data/cases.yaml` | 4 条观点性表达与 5 条四字格案例；均标注来源链接与核验状态 |
+| `data/background.yaml` | 三条历史线索、双语引文、阅读问题及来源链接 |
 | `data/strategies.yaml` | 由案例支持的翻译与传播做法 |
-| `data/terms.yaml` | 术语小词典 |
+| `data/terms.yaml` | 10 条双语术语小词典草案，含案例关联与参考来源 |
 
-每个案例字段包含 `id`、`category`、`theme`、`chineseOriginal`、`publishedEnglish`、`function`、`stanceOrTone`、`translationObservation`、`readerNote`、`sourceTitle`、`edition`、`chapter`、`page`、`sourceUrl` 和 `verificationStatus`。录入前请核对实际采用的中英文版次；没有核对的材料保留“待录入/待核验”，不得把自行翻译的句子标为正式英译。
+每个案例字段包含 `id`、`category`、`theme`、`chineseOriginal`、`publishedEnglish`、`function`、`stanceOrTone`、`translationObservation`、`readerNote`、`sourceTitle`、`edition`、`chapter`、`page`、`sourceUrl`、可选的 `sourceUrlSecondary` 和 `verificationStatus`。当前案例来自项目组提供的案例卡；页面将英文标作“材料所列英文译文（待核）”，避免在核对前误称正式版本。录入前请核对实际采用的中英文版次；没有核对的材料保留“待录入/待核验”，不得把自行翻译的句子标为正式英译。
 
-背景卡字段包括时期、标题、说明、来源名称、来源链接和核验状态。策略总结需链接到支持该观察的案例；样本有限时只描述已观察案例，不外推为普遍规律。
+背景卡字段包括时期、标题、说明、双语引文、引导问题、来源名称、一个或多个来源链接和核验状态。术语字段包括中文词条、英文对应、项目语境释义、相关案例锚点及来源链接；释义草案不等于权威定义。策略总结需链接到支持该观察的案例；样本有限时只描述已观察案例，不外推为普遍规律。
 
 背景数据还包括 `threadId`、`guidingQuestion` 和 `relatedCaseIds`。请先核对背景材料和案例原文、正式译文及出处；只有明确建立了关联、且对应案例的 `verificationStatus` 已设为 `已核验` 后，才将案例 ID 写入 `relatedCaseIds`。页面会过滤未核验项，不把尚未确认的历史关系展示为研究结论。
 
@@ -35,11 +35,11 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 
 - 顶部导航跳转到背景、案例、过程透明、策略/词典和方法说明。
 - 背景区提供三条可切换的历史线索；选择后显示该线索的问题提示，并将案例区筛选为已核验且明确关联的案例。当前案例尚未核验，所以会如实显示暂无关联案例。
-- 案例可按类型筛选，也可搜索主题、原文、译文和分析字段。
+- 9 条案例可按类型筛选，也可搜索主题、原文、译文和分析字段；当前均保留“待核验”状态。
 - 案例区支持中英对照、只看中文、只看英文三种阅读方式。
 - 首页研究流程卡片可点击展开，查看各阶段的具体操作与记录要求。
 - 中英文并排显示，窄屏自动改为上下排列。
-- 来源信息可以展开查看；没有来源时显示待补状态。
+- 来源信息可以展开查看，并支持一个主来源和补充来源；小词典包含 10 条双语术语草案及案例跳转。
 - 页面支持键盘焦点提示和减少动态效果偏好。
 - 过程透明板块说明语料检索、提取、对齐、交叉核验及 AI 辅助边界；实际工具、版本和检索日志待团队据实填写。
 

@@ -39,14 +39,17 @@
 <section class="timeline-section wrap" id="background">
   <div class="section-heading">
     <div><p class="section-index">01 / 背景脉络</p><h2>先理解概念从哪里来</h2></div>
-    <p>背景卡片保留来源名称与链接。具体史实和引文在核验后录入。</p>
+    <p>点选一条脉络，阅读背景引文、引导问题和来源。版本与页码仍按待核验状态标注。</p>
   </div>
   <div class="thread-picker" role="group" aria-label="选择一条历史线索">
     {{ range $i, $thread := hugo.Data.background }}
     <button type="button" class="thread-option" data-thread-option
       data-thread-id="{{ $thread.threadId }}" data-period="{{ $thread.period }}" data-title="{{ $thread.title }}"
       data-summary="{{ $thread.summary }}" data-question="{{ $thread.guidingQuestion }}"
+      data-quote-en="{{ $thread.quoteEn }}" data-quote-zh="{{ $thread.quoteZh }}"
       data-source="{{ $thread.sourceName }}" data-source-url="{{ $thread.sourceUrl }}"
+      data-source-link-label="{{ $thread.sourceLinkLabel }}" data-source-url-secondary="{{ $thread.sourceUrlSecondary }}"
+      data-source-link-secondary-label="{{ $thread.sourceLinkSecondaryLabel }}"
       data-status="{{ $thread.status }}" data-case-ids="{{ delimit $thread.relatedCaseIds "," }}"
       aria-pressed="false">
       <span>{{ $thread.period }}</span><strong>{{ $thread.title }}</strong><small>选择线索 ↗</small>
@@ -58,8 +61,12 @@
       <div class="thread-focus-top"><span id="thread-period">交互阅读</span><span class="status-pill" id="thread-status">选择线索</span></div>
       <h3 id="thread-title">从一条历史线索进入</h3>
       <p id="thread-summary">点击上方任一线索，查看它对应的背景介绍、阅读问题和已核验的关联案例。</p>
+      <div class="thread-quote" id="thread-quote" hidden>
+        <div><small>原文 / English</small><p id="thread-quote-en"></p></div>
+        <div><small>中文对照</small><p id="thread-quote-zh"></p></div>
+      </div>
       <div class="thread-question"><small>带着这个问题读</small><strong id="thread-question">选择线索后，这里会显示对应的研究问题。</strong></div>
-      <div class="background-source"><small>来源</small><span id="thread-source">选择线索后显示来源记录</span><a id="thread-source-link" href="#" target="_blank" rel="noopener" hidden>打开来源 ↗</a></div>
+      <div class="background-source"><small>来源</small><span id="thread-source">选择线索后显示来源记录</span><a id="thread-source-link" href="#" target="_blank" rel="noopener" hidden>打开来源 ↗</a><a id="thread-source-link-secondary" href="#" target="_blank" rel="noopener" hidden>补充来源 ↗</a></div>
     </div>
     <div class="thread-case-link">
       <span class="section-index">线索 → 案例</span>
@@ -75,7 +82,7 @@
   <div class="wrap">
     <div class="section-heading">
       <div><p class="section-index">02 / 双语案例</p><h2>把原文与译文并排读</h2></div>
-      <p>规划 4 条观点性表达、5 条四字格/成语案例。当前均为待录入占位。</p>
+      <p>已录入 4 条观点性表达、5 条四字格案例；文本已填，版本、页码或英译出处待逐条核验。</p>
     </div>
     <div class="case-tools" role="search">
       <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">搜索案例</span><input id="case-search" type="search" placeholder="搜索主题、词语或分析内容" autocomplete="off"></label>
@@ -91,15 +98,15 @@
       <button type="button" data-reading-mode="chinese" aria-pressed="false">只看中文</button>
       <button type="button" data-reading-mode="english" aria-pressed="false">只看英文</button>
     </div>
-    <p id="case-count" class="case-count" aria-live="polite">显示 9 条规划案例 · 案例内容待项目组录入</p>
+    <p id="case-count" class="case-count" aria-live="polite">当前显示 9 条案例 · 全部待逐条核验</p>
     <div class="case-grid" id="case-list" data-reading-mode="compare">
       {{ range hugo.Data.cases }}
-      <article class="case-card" data-case data-case-id="{{ .id }}" data-verification-status="{{ .verificationStatus }}" data-category="{{ .category }}" data-search="{{ delimit (slice .categoryLabel .theme .chineseOriginal .publishedEnglish .function .stanceOrTone .translationObservation .readerNote) " " }}">
+      <article class="case-card" id="{{ .id }}" data-case data-case-id="{{ .id }}" data-verification-status="{{ .verificationStatus }}" data-category="{{ .category }}" data-search="{{ delimit (slice .categoryLabel .theme .chineseOriginal .publishedEnglish .function .stanceOrTone .translationObservation .readerNote) " " }}">
         <div class="case-topline"><span class="case-id">{{ .categoryLabel }} / {{ .number }}</span><span class="status-pill">{{ .verificationStatus }}</span></div>
         <div class="case-theme"><span>主题</span><strong>{{ .theme }}</strong></div>
         <div class="case-pair">
           <div class="quote-panel"><small>中文原文</small><p>{{ .chineseOriginal }}</p></div>
-          <div class="quote-panel quote-english"><small>正式英文译文</small><p>{{ .publishedEnglish }}</p></div>
+          <div class="quote-panel quote-english"><small>材料所列英文译文（待核）</small><p>{{ .publishedEnglish }}</p></div>
         </div>
         <div class="case-analysis">
           <div><small>表达功能</small><span>{{ .function }}</span></div>
@@ -108,7 +115,7 @@
         </div>
         <p class="reader-note"><b>读者提示</b>{{ .readerNote }}</p>
         <details class="source-details"><summary>出处与版本信息 <span>+</span></summary>
-          <dl><dt>来源</dt><dd>{{ .sourceTitle }}</dd><dt>版本</dt><dd>{{ .edition }}</dd><dt>篇章</dt><dd>{{ .chapter }}</dd><dt>页码</dt><dd>{{ .page }}</dd><dt>来源链接</dt><dd>{{ if .sourceUrl }}<a href="{{ .sourceUrl }}" target="_blank" rel="noopener">打开来源 ↗</a>{{ else }}待补{{ end }}</dd></dl>
+          <dl><dt>来源</dt><dd>{{ .sourceTitle }}</dd><dt>版本</dt><dd>{{ .edition }}</dd><dt>篇章</dt><dd>{{ .chapter }}</dd><dt>页码</dt><dd>{{ .page }}</dd><dt>在线参考</dt><dd>{{ if .sourceUrl }}<a href="{{ .sourceUrl }}" target="_blank" rel="noopener">{{ .sourceLinkLabel | default "打开来源 ↗" }}</a>{{ else }}待补{{ end }}{{ if .sourceUrlSecondary }}<br><a href="{{ .sourceUrlSecondary }}" target="_blank" rel="noopener">{{ .sourceLinkSecondaryLabel | default "补充来源 ↗" }}</a>{{ end }}</dd></dl>
         </details>
       </article>
       {{ end }}
@@ -167,7 +174,7 @@
   <div class="glossary-heading"><div><p class="section-index">05 / 术语小词典</p><h2>几个关键词</h2></div><p>释义和译名待来源核对；不作为权威定义。</p></div>
   <div class="glossary-grid">
     {{ range hugo.Data.terms }}
-    <article class="term-card"><span class="status-pill">{{ .status }}</span><h3>{{ .term }}</h3><p class="term-english">{{ .english }}</p><p>{{ .explanation }}</p></article>
+    <article class="term-card"><span class="status-pill">{{ .status }}</span><h3>{{ .term }}</h3><p class="term-english">{{ .english }}</p><p>{{ .explanation }}</p>{{ if .relatedCase }}<p class="term-related">相关案例：<a href="#{{ .relatedCase }}">{{ .relatedCase }}</a></p>{{ end }}{{ if .sourceUrl }}<a class="term-source" href="{{ .sourceUrl }}" target="_blank" rel="noopener">{{ .sourceLinkLabel | default "查看来源 ↗" }}</a>{{ end }}</article>
     {{ end }}
   </div>
 </section>

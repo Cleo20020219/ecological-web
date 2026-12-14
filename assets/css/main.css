@@ -295,6 +295,11 @@ a { color: inherit; text-decoration: none; }
 .thread-focus .status-pill { white-space: nowrap; }
 .thread-focus h3 { margin: 14px 0 7px; color: var(--deep); font: 500 22px/1.5 var(--serif); }
 .thread-focus-main > p { max-width: 700px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.9; }
+.thread-quote { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 16px; }
+.thread-quote > div { padding: 12px 14px; border: 1px solid #e0e6dc; background: #fbfcf8; }
+.thread-quote small { color: #849084; font-size: 8px; }
+.thread-quote p { margin: 6px 0 0; color: #4d5e51; font: 11px/1.8 var(--serif); overflow-wrap: anywhere; }
+.thread-quote > div:first-child p { font-family: var(--sans); font-size: 10px; }
 .thread-question { margin-top: 17px; padding: 12px 15px; border-left: 2px solid #b59a63; background: #f4f5ef; }
 .thread-question small, .thread-question strong { display: block; }
 .thread-question small { color: #8a9588; font-size: 9px; }
@@ -376,6 +381,10 @@ a { color: inherit; text-decoration: none; }
 .term-card h3 { margin: 17px 0 4px; font: 500 15px var(--serif); }
 .term-card p { margin: 5px 0 0; color: var(--muted); font-size: 9px; line-height: 1.8; }
 .term-card .term-english { color: var(--green); font: 10px var(--mono); }
+.term-card .term-related { margin-top: 9px; padding-top: 7px; border-top: 1px solid #e1e6dd; }
+.term-card .term-related a, .term-card .term-source { color: var(--green); }
+.term-card .term-related a:hover, .term-card .term-source:hover { text-decoration: underline; text-underline-offset: 3px; }
+.term-card .term-source { display: inline-block; margin-top: 8px; font-size: 9px; }
 .method-section { padding: 88px 0; background: #e8ede5; }
 .method-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; }
 .method-intro h2 { margin: 19px 0 15px; font: 500 33px/1.65 var(--serif); letter-spacing: .06em; }
@@ -461,6 +470,7 @@ a { color: inherit; text-decoration: none; }
   .thread-option > small { padding-top: 7px; }
   .thread-focus { grid-template-columns: 1fr; gap: 17px; padding: 19px; }
   .thread-focus h3 { font-size: 19px; }
+  .thread-quote { grid-template-columns: 1fr; gap: 8px; }
   .thread-case-link { padding: 16px 0 0; border-top: 1px solid #e0e6dc; border-left: 0; }
   .thread-case-link > strong { margin-top: 6px; }
   .thread-case-link > p { margin-bottom: 8px; }
