@@ -1,0 +1,11 @@
+English guide: synthesized locally with Piper using en_GB-alba-medium.
+Model and model card: https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/alba/medium/MODEL_CARD
+Alba speech corpus: Cassia Valentini-Botinhao and Junichi Yamagishi (2019),
+University of Edinburgh, https://doi.org/10.7488/ds/2506
+The model card lists the dataset license as CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+The voice model was fine-tuned from the Hi-Fi TTS reader 92 base, as described
+in the model card. Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation,
+https://www.openslr.org/109/ (CC BY 4.0).
+This project generated new guide speech, trimmed scene edges, joined the
+scenes and normalized the result to MP3. No original recordings are included.

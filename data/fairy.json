@@ -1,11 +1,39 @@
 {
   "scenes": [
-    {"en":"Welcome, dear friends. This website explores the English translation of ecological development discourse.","zh":"亲爱的朋友们，欢迎来到生态发展话语英译专题网站。"},
-    {"en":"We focus on viewpoints and four-character expressions in Xi Jinping: The Governance of China.","zh":"我们以《习近平谈治国理政》中的观点性表达和四字格为切入点。"},
-    {"en":"In Case Studies, compare the Chinese and English texts and explore how wording conveys stance and tone.","zh":"在案例剖析中，你可以对照中英文，观察措辞怎样传递立场和语气。"},
-    {"en":"Translation Strategies brings these observations together into practical ways of reading and translating.","zh":"策略归纳把案例中的观察整理成可以复用的翻译思路。"},
-    {"en":"Try the Eco Challenge, explore the historical background, or follow our research process from searching to checking the texts.","zh":"你还可以参加生态闯关，了解历史脉络，或在过程透明页查看语料检索与核对。"},
-    {"en":"Our aim is to understand how ecological ideas and cultural meanings travel across languages.","zh":"我们希望理解生态观点与文化意涵如何通过翻译传递。"},
-    {"en":"We invite you to explore the site at your own pace. Enjoy your visit.","zh":"欢迎按自己的节奏浏览。祝你阅读愉快。"}
+    {
+      "en": "Welcome to our website. Here, we explore how ideas about ecological development are expressed in English.",
+      "zh": "欢迎来到我们的网站。我们在这里看看，生态发展理念是怎样用英语表达的。",
+      "start": 0.0
+    },
+    {
+      "en": "Our examples come from Xi Jinping: The Governance of China. We focus on statements of viewpoint and four-character expressions.",
+      "zh": "我们的案例来自《习近平谈治国理政》，重点关注观点性表达和四字格。",
+      "start": 7.249
+    },
+    {
+      "en": "In Case Studies, read the Chinese and English side by side. Notice how the wording conveys a viewpoint and sets the tone.",
+      "zh": "在案例剖析中，你可以对照中英文，留意措辞怎样传达观点和语气。",
+      "start": 15.185
+    },
+    {
+      "en": "In Translation Strategies, we bring these observations together and explain when each approach might be useful.",
+      "zh": "在策略归纳中，我们整理这些观察，说明不同译法适合怎样的语境。",
+      "start": 23.33
+    },
+    {
+      "en": "You can also try the Eco Challenge, explore the historical background, or see how we selected and checked our examples.",
+      "zh": "你还可以试试生态闯关，了解历史脉络，或查看我们怎样筛选和核对案例。",
+      "start": 30.092
+    },
+    {
+      "en": "We hope you will see how a translation can carry both the meaning of an expression and the perspective behind it.",
+      "zh": "我们希望你能看到，译文怎样同时传递表达的含义和背后的立场。",
+      "start": 37.139
+    },
+    {
+      "en": "Take a look around at your own pace. Enjoy your visit.",
+      "zh": "欢迎按自己的节奏浏览。祝你阅读愉快。",
+      "start": 43.099
+    }
   ]
 }
