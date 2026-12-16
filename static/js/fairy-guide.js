@@ -25,6 +25,8 @@
   let utterance = null, audio = null, startTimer = 0, exitTimer = 0;
   let lastTrigger = null, finished = false, flight = null, flightCleanup = 0;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = window.Motion;
+  let animations = [];
 
   function setSpeaking(speaking) {
     guide.classList.toggle("is-speaking", speaking);
@@ -43,6 +45,8 @@
 
   function clearFlight() {
     window.clearTimeout(flightCleanup);
+    animations.forEach(animation => animation.stop());
+    animations = [];
     if (flight) {
       flight.getAnimations().forEach(animation => animation.cancel());
       flight.remove();
@@ -54,7 +58,7 @@
 
   function makeFlight(rect) {
     const image = stage.querySelector("img");
-    if (!rect || !image || !Element.prototype.animate || reducedMotion.matches) return null;
+    if (!rect || !image || !motion?.animate || reducedMotion.matches) return null;
     const copy = document.createElement("img");
     copy.src = image.currentSrc || image.src;
     copy.alt = "";
@@ -75,11 +79,13 @@
     guide.classList.add("is-entering");
     const dx = from.left - to.left, dy = from.top - to.top;
     const scale = from.width / to.width;
-    copy.animate([
-      { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 1 },
-      { transform: `translate(${dx * .34}px, ${dy * .34 - 10}px) scale(${.34 * scale + .66})`, opacity: 1, offset: .65 },
-      { transform: "translate(0, 0) scale(1)", opacity: 1 }
-    ], { duration: 760, easing: "cubic-bezier(.22,.7,.22,1)", fill: "both" });
+    animations.push(motion.animate(copy, { transform: [
+      `translate(${dx}px, ${dy}px) scale(${scale})`,
+      `translate(${dx * .34}px, ${dy * .34 - 10}px) scale(${.34 * scale + .66})`,
+      "translate(0, 0) scale(1)"
+    ], opacity: [1, 1, 1] }, {
+      duration: .76, times: [0, .65, 1], ease: [.22, .7, .22, 1]
+    }));
     flightCleanup = window.setTimeout(clearFlight, 780);
   }
 
@@ -87,12 +93,15 @@
     clearFlight();
     const copy = makeFlight(rect);
     if (!copy) return;
-    copy.animate([
-      { transform: "translate(0, 0) scale(1)", opacity: 1 },
-      { transform: "translate(-12px, -22px) perspective(700px) rotateY(38deg) rotate(-4deg) scale(.94)", opacity: 1, offset: .28 },
-      { transform: "translate(-62px, -155px) perspective(700px) rotateY(68deg) rotate(-10deg) scale(.60)", opacity: .85, offset: .65 },
-      { transform: "translate(-92px, -300px) perspective(700px) rotateY(80deg) rotate(-15deg) scale(.19)", opacity: 0 }
-    ], { duration: 1150, easing: "cubic-bezier(.35,.05,.55,1)", fill: "both" });
+    animations.push(motion.animate(copy, { transform: [
+      "translate(0, 0) scale(1)",
+      "translate(-12px, -22px) perspective(700px) rotateY(38deg) rotate(-4deg) scale(.94)",
+      "translate(-62px, -155px) perspective(700px) rotateY(68deg) rotate(-10deg) scale(.60)",
+      "translate(-92px, -300px) perspective(700px) rotateY(80deg) rotate(-15deg) scale(.19)"
+    ], opacity: [1, 1, .85, 0] }, {
+      duration: 1.15, times: [0, .28, .65, 1], ease: [.35, .05, .55, 1]
+    }));
+    const sparks = [];
     for (let i = 0; i < 12; i++) {
       const spark = document.createElement("span");
       spark.className = "fairy-flight-spark";
@@ -102,10 +111,14 @@
       const y = rect.top + rect.height * (.65 - i * .045);
       Object.assign(spark.style, { left: x + "px", top: y + "px", fontSize: (9 + i % 4 * 3) + "px" });
       document.body.appendChild(spark);
-      spark.animate([{ opacity: 0, transform: "translate(0, 5px) scale(.3)" },
-        { opacity: 1, offset: .28 },
-        { opacity: 0, transform: "translate(14px, -38px) scale(.15)" }],
-        { duration: 560, delay: 100 + i * 35, fill: "both", easing: "ease-out" });
+      sparks.push(spark);
+    }
+    if (motion.stagger) {
+      animations.push(motion.animate(sparks, {
+        opacity: [0, 1, 0],
+        transform: ["translate(0, 5px) scale(.3)", "translate(4px, -8px) scale(1)", "translate(14px, -38px) scale(.15)"]
+      }, { duration: .56, delay: motion.stagger(.035, { startDelay: .1 }),
+        times: [0, .28, 1], ease: "easeOut" }));
     }
     flightCleanup = window.setTimeout(clearFlight, 1200);
   }
@@ -165,7 +178,8 @@
     guide.classList.add("is-leaving");
     panel.hidden = true;
     launcher.setAttribute("aria-expanded", "false");
-    exitFlight(rect);
+    try { exitFlight(rect); }
+    catch (_) { clearFlight(); }
     window.clearTimeout(exitTimer);
     exitTimer = window.setTimeout(() => {
       clearFlight();
@@ -289,7 +303,8 @@
     guide.classList.remove("is-leaving", "has-finished");
     guide.classList.add("is-open");
     launcher.setAttribute("aria-expanded", "true");
-    enterFlight(from, imageRect(stage.querySelector("img")));
+    try { enterFlight(from, imageRect(stage.querySelector("img"))); }
+    catch (_) { clearFlight(); }
     speakCurrent();
     guide.querySelector("[data-fairy-close]").focus({ preventScroll: true });
   }
