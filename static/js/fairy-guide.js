@@ -2,12 +2,12 @@
   const guide = document.querySelector("[data-fairy-guide]");
   if (!guide) return;
   const scriptUrl = document.currentScript.src;
-  const sceneModuleUrl = new URL("./fairy-scene.js?v=20261216-4", scriptUrl).href;
-  const recordingUrl = new URL("../audio/fairy/en-guide-v2.mp3", scriptUrl).href;
+  const recordings = {
+    en: new URL("../audio/fairy/en-guide-v4.mp3", scriptUrl).href,
+    zh: new URL("../audio/fairy/zh-guide-v3.mp3", scriptUrl).href
+  };
   const panel = guide.querySelector("#fairy-panel");
   const stage = guide.querySelector(".fairy-stage");
-  const canvasHost = guide.querySelector("[data-fairy-canvas]");
-  const flightHost = guide.querySelector("[data-fairy-flight]");
   const launcher = guide.querySelector(".fairy-launcher");
   const starts = [...document.querySelectorAll("[data-fairy-start]")];
   const languages = [...guide.querySelectorAll("[data-fairy-lang]")];
@@ -16,41 +16,98 @@
   const restart = guide.querySelector("[data-fairy-restart]");
   const status = guide.querySelector("[data-fairy-status]");
   const scenes = [...guide.querySelectorAll("[data-fairy-scenes] li")].map(item => ({
-    en: item.dataset.en, zh: item.dataset.zh, start: Number(item.dataset.start)
+    en: item.dataset.en, zh: item.dataset.zh, start: Number(item.dataset.start), zhStart: Number(item.dataset.zhStart)
   }));
   if (!scenes.length) return;
   const synth = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window
     ? window.speechSynthesis : null;
   let language = "en", index = 0, state = "closed", generation = 0;
   let utterance = null, audio = null, startTimer = 0, exitTimer = 0;
-  let lastTrigger = null, finished = false, model = null, modelRequest = 0;
+  let lastTrigger = null, finished = false, flight = null, flightCleanup = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function setSpeaking(speaking) {
     guide.classList.toggle("is-speaking", speaking);
-    if (model) model.setSpeaking(speaking);
   }
 
-  function disposeModel() {
-    modelRequest += 1;
-    if (model) model.dispose();
-    model = null;
-    stage.appendChild(canvasHost);
-    guide.classList.remove("has-flying-model");
-    stage.classList.remove("has-model");
+  function imageRect(image) {
+    if (!image) return null;
+    const box = image.getBoundingClientRect();
+    if (!box.width || !box.height) return null;
+    const ratio = (image.naturalWidth || 1024) / (image.naturalHeight || 1536);
+    const width = Math.min(box.width, box.height * ratio);
+    const height = width / ratio;
+    return { left: box.left + (box.width - width) / 2,
+      top: box.top + (box.height - height) / 2, width, height };
   }
 
-  async function loadModel() {
-    disposeModel();
-    const request = modelRequest;
-    try {
-      const module = await import(sceneModuleUrl);
-      if (request !== modelRequest || panel.hidden) return;
-      model = module.createFairyScene(canvasHost);
-      stage.classList.add("has-model");
-      model.setSpeaking(guide.classList.contains("is-speaking"));
-    } catch (_) {
-      // Keep the illustrated guide when WebGL is unavailable.
+  function clearFlight() {
+    window.clearTimeout(flightCleanup);
+    if (flight) {
+      flight.getAnimations().forEach(animation => animation.cancel());
+      flight.remove();
+      flight = null;
     }
+    document.querySelectorAll(".fairy-flight-spark").forEach(spark => spark.remove());
+    guide.classList.remove("is-entering");
+  }
+
+  function makeFlight(rect) {
+    const image = stage.querySelector("img");
+    if (!rect || !image || !Element.prototype.animate || reducedMotion.matches) return null;
+    const copy = document.createElement("img");
+    copy.src = image.currentSrc || image.src;
+    copy.alt = "";
+    copy.className = "fairy-flight-art";
+    copy.setAttribute("aria-hidden", "true");
+    Object.assign(copy.style, { left: rect.left + "px", top: rect.top + "px",
+      width: rect.width + "px", height: rect.height + "px" });
+    document.body.appendChild(copy);
+    flight = copy;
+    return copy;
+  }
+
+  function enterFlight(from, to) {
+    clearFlight();
+    if (!from || !to) return;
+    const copy = makeFlight(to);
+    if (!copy) return;
+    guide.classList.add("is-entering");
+    const dx = from.left - to.left, dy = from.top - to.top;
+    const scale = from.width / to.width;
+    copy.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 1 },
+      { transform: `translate(${dx * .34}px, ${dy * .34 - 10}px) scale(${.34 * scale + .66})`, opacity: 1, offset: .65 },
+      { transform: "translate(0, 0) scale(1)", opacity: 1 }
+    ], { duration: 760, easing: "cubic-bezier(.22,.7,.22,1)", fill: "both" });
+    flightCleanup = window.setTimeout(clearFlight, 780);
+  }
+
+  function exitFlight(rect) {
+    clearFlight();
+    const copy = makeFlight(rect);
+    if (!copy) return;
+    copy.animate([
+      { transform: "translate(0, 0) scale(1)", opacity: 1 },
+      { transform: "translate(-12px, -22px) perspective(700px) rotateY(38deg) rotate(-4deg) scale(.94)", opacity: 1, offset: .28 },
+      { transform: "translate(-62px, -155px) perspective(700px) rotateY(68deg) rotate(-10deg) scale(.60)", opacity: .85, offset: .65 },
+      { transform: "translate(-92px, -300px) perspective(700px) rotateY(80deg) rotate(-15deg) scale(.19)", opacity: 0 }
+    ], { duration: 1150, easing: "cubic-bezier(.35,.05,.55,1)", fill: "both" });
+    for (let i = 0; i < 12; i++) {
+      const spark = document.createElement("span");
+      spark.className = "fairy-flight-spark";
+      spark.setAttribute("aria-hidden", "true");
+      spark.textContent = i % 3 ? "✦" : "✧";
+      const x = rect.left + rect.width * (.36 + (i % 4) * .08) - i * 4;
+      const y = rect.top + rect.height * (.65 - i * .045);
+      Object.assign(spark.style, { left: x + "px", top: y + "px", fontSize: (9 + i % 4 * 3) + "px" });
+      document.body.appendChild(spark);
+      spark.animate([{ opacity: 0, transform: "translate(0, 5px) scale(.3)" },
+        { opacity: 1, offset: .28 },
+        { opacity: 0, transform: "translate(14px, -38px) scale(.15)" }],
+        { duration: 560, delay: 100 + i * 35, fill: "both", easing: "ease-out" });
+    }
+    flightCleanup = window.setTimeout(clearFlight, 1200);
   }
 
   function clearSpeech() {
@@ -101,25 +158,22 @@
   }
 
   function finish() {
+    const rect = imageRect(stage.querySelector("img"));
     clearSpeech();
     state = "leaving";
     finished = true;
     guide.classList.add("is-leaving");
     panel.hidden = true;
-    if (model) {
-      flightHost.appendChild(canvasHost);
-      guide.classList.add("has-flying-model");
-      model.depart();
-    }
     launcher.setAttribute("aria-expanded", "false");
+    exitFlight(rect);
     window.clearTimeout(exitTimer);
     exitTimer = window.setTimeout(() => {
-      disposeModel();
+      clearFlight();
       guide.classList.remove("is-leaving", "is-open");
       guide.classList.add("has-finished");
       state = "closed";
       if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
-    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000);
+    }, reducedMotion.matches ? 0 : 1220);
   }
 
   function advanceNative() {
@@ -163,11 +217,15 @@
     try { synth.speak(utterance); } catch (_) { manual(); }
   }
 
+  function sceneStart(i) {
+    return language === "en" ? scenes[i].start : scenes[i].zhStart;
+  }
+
   function syncRecordingCaption() {
     if (!audio) return;
     let current = 0;
     for (let i = 1; i < scenes.length; i++) {
-      if (audio.currentTime + 0.025 >= scenes[i].start) current = i;
+      if (audio.currentTime + 0.025 >= sceneStart(i)) current = i;
       else break;
     }
     if (current !== index) {
@@ -180,15 +238,15 @@
     clearSpeech();
     renderCaption();
     const token = generation;
-    const track = new Audio(recordingUrl);
+    const track = new Audio(recordings[language]);
     audio = track;
     track.preload = "auto";
     state = "playing";
     pause.hidden = false;
     pause.textContent = "暂停";
-    status.textContent = "正在加载英语讲解";
+    status.textContent = "正在加载讲解音频";
     track.onloadedmetadata = () => {
-      if (generation === token && index > 0) track.currentTime = scenes[index].start;
+      if (generation === token && index > 0) track.currentTime = sceneStart(index);
     };
     track.onplaying = () => {
       if (generation !== token) return;
@@ -196,7 +254,7 @@
       state = "playing";
       setSpeaking(true);
       pause.textContent = "暂停";
-      status.textContent = "英式英语讲解 · 中文字幕";
+      status.textContent = language === "en" ? "英式英语讲解 · 中文字幕" : "中文讲解 · 中英字幕";
     };
     track.ontimeupdate = () => { if (generation === token) syncRecordingCaption(); };
     track.onended = () => { if (generation === token) finish(); };
@@ -217,19 +275,21 @@
   }
 
   function speakCurrent() {
-    if (language === "en") playRecording();
-    else speakNative();
+    playRecording();
   }
 
   function open(trigger) {
     window.clearTimeout(exitTimer);
+    guide.classList.remove("has-finished");
+    finished = false;
+    const from = imageRect(launcher.querySelector("img"));
     lastTrigger = trigger;
     index = 0;
     panel.hidden = false;
     guide.classList.remove("is-leaving", "has-finished");
     guide.classList.add("is-open");
     launcher.setAttribute("aria-expanded", "true");
-    loadModel();
+    enterFlight(from, imageRect(stage.querySelector("img")));
     speakCurrent();
     guide.querySelector("[data-fairy-close]").focus({ preventScroll: true });
   }
@@ -237,7 +297,7 @@
   function close(restoreFocus) {
     window.clearTimeout(exitTimer);
     clearSpeech();
-    disposeModel();
+    clearFlight();
     state = "closed";
     panel.hidden = true;
     guide.classList.remove("is-open", "is-speaking", "is-leaving");
@@ -294,7 +354,7 @@
     if (index >= scenes.length - 1) { finish(); return; }
     index += 1;
     if (audio) {
-      audio.currentTime = scenes[index].start;
+      audio.currentTime = sceneStart(index);
       renderCaption();
     } else if (state === "manual") {
       renderCaption();

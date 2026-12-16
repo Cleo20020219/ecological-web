@@ -759,7 +759,7 @@ body[data-current-screen]:not([data-current-screen="home"]) .fairy-guide { displ
 .fairy-launch-label small { margin-top: 2px; color: #536750; font-size: 9px; }
 .fairy-launcher:hover .fairy-launch-label { background: #e2ecdc; }
 .fairy-guide.is-open .fairy-launcher, .fairy-guide.is-leaving .fairy-launcher { display: none; }
-.fairy-guide.has-finished .fairy-launcher .fairy-figure { display: none; }
+.fairy-guide.has-finished .fairy-launcher { display: none; }
 .fairy-panel {
   width: min(380px, calc(100vw - 32px));
   max-height: min(690px, calc(100dvh - 36px));
@@ -805,37 +805,36 @@ body[data-current-screen]:not([data-current-screen="home"]) .fairy-guide { displ
   border-radius: 12px;
   background: radial-gradient(ellipse at center, #e3ebcf 0%, #f1f4e6 49%, transparent 73%);
 }
-.fairy-stage .fairy-figure { width: 100%; height: 94%; animation: fairy-float 3.3s ease-in-out infinite; }
-.fairy-canvas, .fairy-flight-canvas { position: absolute; inset: 0; }
-.fairy-canvas canvas, .fairy-flight-canvas canvas { display: block; width: 100%; height: 100%; }
-.fairy-stage.has-model .fairy-figure { visibility: hidden; }
-.fairy-guide.has-flying-model .fairy-farewell .fairy-figure { visibility: hidden; }
-.fairy-stage { height: clamp(165px, 31vh, 265px); }
+.fairy-stage { height: clamp(210px, 38vh, 315px); }
+.fairy-stage .fairy-figure { width: 100%; height: 96%; animation: fairy-float 4.5s ease-in-out infinite; }
+.fairy-guide.is-entering .fairy-stage .fairy-figure { visibility: hidden; }
+.fairy-flight-art {
+  position: fixed;
+  z-index: 1001;
+  pointer-events: none;
+  object-fit: contain;
+  transform-origin: center center;
+}
+.fairy-flight-spark {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  color: #c49b43;
+  text-shadow: 0 0 8px #e8cf83;
+}
+.fairy-guide.is-speaking .fairy-stage {
+  background: radial-gradient(ellipse at center, #e5ebd6 0%, #f1f4e6 49%, transparent 73%);
+}
 .fairy-spark { position: absolute; color: #b68a35; opacity: .7; animation: fairy-glimmer 2.3s ease-in-out infinite; }
 .fairy-spark-one { left: 23%; top: 24%; font-size: 15px; }
 .fairy-spark-two { right: 20%; top: 45%; font-size: 20px; animation-delay: -.8s; }
 .fairy-spark-three { left: 31%; bottom: 17%; font-size: 11px; animation-delay: -1.4s; }
 .fairy-caption { min-height: 105px; }
 .fairy-progress { margin: 0; color: var(--green); font: 10px var(--mono); letter-spacing: .06em; }
-.fairy-english { margin: 5px 0 3px; color: var(--deep); font-size: 14px; line-height: 1.5; }
+.fairy-english { margin: 5px 0 3px; color: var(--deep); font-size: 15px; line-height: 1.55; }
 .fairy-chinese { margin: 0 0 11px; color: #465b49; font-size: 15px; line-height: 1.65; }
 .fairy-status { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .fairy-voice-credit { display: inline-block; margin-top: 3px; color: var(--green); font-size: 11px; text-decoration: underline; text-underline-offset: 2px; }
-.fairy-farewell { display: none; pointer-events: none; }
-.fairy-guide.is-leaving .fairy-farewell { display: block; position: absolute; right: 8px; bottom: 0; width: 140px; height: 210px; }
-.fairy-farewell .fairy-figure { width: 100%; height: 100%; animation: fairy-depart 1s ease-in both; }
-.fairy-farewell > span:not(.fairy-figure) {
-  position: absolute;
-  color: #c49b43;
-  font-size: 17px;
-  animation: fairy-dust 1s ease-out both;
-}
-.fairy-farewell > span:nth-child(2) { left: 16%; bottom: 10%; }
-.fairy-farewell > span:nth-child(3) { left: 53%; bottom: 22%; animation-delay: .08s; }
-.fairy-farewell > span:nth-child(4) { left: 78%; bottom: 31%; animation-delay: .12s; }
-.fairy-farewell > span:nth-child(5) { left: 34%; bottom: 44%; animation-delay: .16s; }
-.fairy-farewell > span:nth-child(6) { left: 68%; bottom: 53%; animation-delay: .2s; }
-.fairy-farewell > span:nth-child(7) { left: 23%; bottom: 63%; animation-delay: .24s; }
 @keyframes fairy-float {
   0%, 100% { transform: translateY(0) rotate(-1deg); }
   50% { transform: translateY(-5px) rotate(1deg); }
@@ -848,16 +847,6 @@ body[data-current-screen]:not([data-current-screen="home"]) .fairy-guide { displ
   from { opacity: 0; transform: translate(10px, 12px) scale(.97); transform-origin: bottom right; }
   to { opacity: 1; transform: translate(0, 0) scale(1); }
 }
-@keyframes fairy-depart {
-  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
-  100% { opacity: 0; transform: translate(80px, -165px) rotate(18deg) scale(.24); }
-}
-@keyframes fairy-dust {
-  0% { opacity: 0; transform: scale(.4); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-20px, -28px) scale(.3); }
-}
-
 /* Research records */
 .process-intro {
   display: flex;

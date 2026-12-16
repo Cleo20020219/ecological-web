@@ -54,8 +54,9 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 
 ## 生态精灵导览与词典截图
 
-- 首页右下角的导览由 `layouts/partials/fairy-guide.html`、`fairy-figure.html` 和 `static/js/fairy-guide.js` 组成。点击后播放连续的英式英语合成讲解，并按时间更新双语字幕。可暂停、跳句、重听或切换中文。中文使用设备语音，音色取决于设备。英语音频加载失败时也可尝试设备语音。
-- 讲解词和英语字幕时间点保存在 `data/fairy.json`。修改英文后，使用本地 Piper 模型和 FFmpeg 运行 `python scripts/build-guide-audio.py --model /path/to/en_GB-alba-medium.onnx`，脚本会重新生成音频和时间点。模型不随网站发布。语音来源及许可见 `static/audio/fairy/CREDITS.txt`。
-- 导览使用 `static/js/fairy-scene.js` 中的 Three.js 程序化 3D 角色，包含挥手、眨眼、翅膀摆动和星尘离场。嘴部随讲解状态轻微活动，未进行逐音素口型同步。WebGL 不可用时显示原创插画。Three.js 许可见 `static/js/vendor/THREE-LICENSE.txt`。
+- 首页右下角的导览由 `layouts/partials/fairy-guide.html`、`fairy-figure.html` 和 `static/js/fairy-guide.js` 组成。封面和导览使用同一张精灵图。点击后精灵飞入，讲解结束后向上飞离并留下金色星尘。系统启用减少动态效果时会跳过飞行动画。
+- 中英文讲解均为预生成的连续合成音轨，字幕随播放时间切换。访客可以暂停、跳句、重听或切换语言。音频加载失败时尝试设备语音。
+- 讲解词和字幕时间点保存在 `data/fairy.json`。使用 Kokoro、PyTorch、spaCy 的 `en_core_web_sm`、`misaki[zh]` 和 FFmpeg 后，分别运行 `python scripts/build-guide-audio.py` 与 `python scripts/build-guide-zh.py` 可更新音轨和时间点。首次运行需下载公开模型。语音来源见 `static/audio/fairy/CREDITS.txt`。
+- 精灵采用封面插画配合飞入、浮动和离场动画，不包含可转动的三维骨骼或逐音素口型。原图位于 `static/images/fairy/ecology-guide.webp`。
 - 词典查阅截图位于 `static/images/dictionary/`，对应词条链接和分析在 `data/research.json` 的 `dictionaryEvidence` 中。截图来自公开辞典词条，链接可放大查看。请保留来源，并核对后续新增截图的使用权限。
 - 过程页在观点性表达和四字格各自的步骤说明前，按小组提供的顺序显示四张检索截图。点击图片可查看原图。截图信息在 `data/research.json` 的 `processes[].screenshots` 中维护，原图位于 `static/images/research/`。
