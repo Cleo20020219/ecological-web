@@ -8,7 +8,7 @@
     <p class="hero-subtitle">以《习近平谈治国理政》中的观点性表达和四字格为例</p>
     <p class="hero-intro">以观点性表达和四字格为切口，细读立场、情感与意象怎样进入英译；再从案例中归纳可复用的翻译方法。</p>
     <div class="hero-actions"><button class="button button-primary" type="button" data-open-screen="cases">进入案例剖析 <span>→</span></button><button class="text-link" type="button" data-open-screen="transparency">查看研究过程 <span>↗</span></button></div>
-    <p class="work-translation-note">项目英文标题如需使用，将以实际选用英文版封面与版权页为准。</p>
+    <button class="hero-guide-link" type="button" data-fairy-start><span aria-hidden="true">◖))</span> 听网页介绍 <small>Listen to the guide</small></button>
   </div>
   <div class="hero-art" aria-label="以植物线条呈现生态与语言交汇的抽象图形" role="img">
     <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
@@ -228,5 +228,6 @@
 <script src="{{ "js/screens.js" | relURL }}?v=20261214-1" defer></script>
 <script src="{{ "js/cases.js" | relURL }}?v=20261214-1" defer></script>
 <script src="{{ "js/learning.js" | relURL }}?v=20261214-1" defer></script>
-<script src="{{ "js/research.js" | relURL }}?v=20261216-1" defer></script>
+{{ partial "fairy-guide.html" . }}
+<script src="{{ "js/fairy-guide.js" | relURL }}?v=20261216-2" defer></script>
 {{ end }}
