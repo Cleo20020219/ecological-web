@@ -1,0 +1,40 @@
+<aside class="fairy-guide" data-fairy-guide aria-label="生态精灵网页导览">
+  <button class="fairy-launcher" type="button" data-fairy-start aria-controls="fairy-panel" aria-expanded="false">
+    {{ partial "fairy-figure.html" . }}
+    <span class="fairy-launch-label"><b>开始介绍</b><small>Meet the guide</small></span>
+  </button>
+  <section class="fairy-panel" id="fairy-panel" hidden aria-label="网页语音导览">
+    <div class="fairy-panel-head">
+      <div><span class="fairy-kicker">ECOLOGY GUIDE</span><h2>生态精灵导览</h2></div>
+      <button class="fairy-close" type="button" data-fairy-close aria-label="关闭导览">×</button>
+    </div>
+    <div class="fairy-language" role="group" aria-label="选择讲解语言">
+      <button type="button" data-fairy-lang="en" aria-pressed="true">English · 英式优先</button>
+      <button type="button" data-fairy-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <div class="fairy-stage" aria-hidden="true">
+      {{ partial "fairy-figure.html" . }}
+      <div class="fairy-canvas" data-fairy-canvas></div>
+      <span class="fairy-spark fairy-spark-one">✦</span><span class="fairy-spark fairy-spark-two">✧</span><span class="fairy-spark fairy-spark-three">✦</span>
+    </div>
+    <div class="fairy-caption">
+      <p class="fairy-progress" data-fairy-progress></p>
+      <p lang="en" class="fairy-english" data-fairy-en></p>
+      <p class="fairy-chinese" data-fairy-zh></p>
+    </div>
+    <div class="fairy-controls">
+      <button type="button" data-fairy-pause>暂停</button>
+      <button type="button" data-fairy-next>下一句</button>
+      <button type="button" data-fairy-restart>重听</button>
+    </div>
+    <p class="fairy-status" data-fairy-status role="status"></p>
+  </section>
+  <div class="fairy-farewell" aria-hidden="true">
+    {{ partial "fairy-figure.html" . }}
+    <div class="fairy-flight-canvas" data-fairy-flight></div>
+    <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+  </div>
+  <ol data-fairy-scenes hidden>
+    {{ range hugo.Data.fairy.scenes }}<li data-en="{{ .en }}" data-zh="{{ .zh }}"></li>{{ end }}
+  </ol>
+</aside>

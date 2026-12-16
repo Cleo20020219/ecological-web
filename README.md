@@ -22,7 +22,7 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 | --- | --- |
 | `data/cases.yaml` | 4 条观点性表达与 5 条四字格案例；均标注来源链接与核验状态 |
 | `data/background.yaml` | 三条历史线索、双语引文、阅读问题及来源链接 |
-| `data/research.json` | 提取步骤、语音导读和词典参照 |
+| `data/research.json` | 提取步骤、词典参照与查阅截图 |
 | `data/strategies.yaml` | 根据案例卡完整翻译观察归纳的 6 条策略工作假设 |
 | `static/data/quiz.json` | 英文观点理解、翻译学习两种轻量答题模式；每种 2 道演示题 |
 
@@ -44,10 +44,17 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 - 中英文并排显示，窄屏自动改为上下排列。
 - 来源信息可以展开查看，并支持一个主来源和补充来源。
 - 页面支持键盘焦点提示和减少动态效果偏好。
-- 过程透明板块说明两类语料的提取步骤、检索示例、词典参照和 AI 辅助边界。观点性表达按小组记录使用 ParaConc，四字格流程为拟定步骤。工具版本和检索日志待据实补录。
+- 过程透明板块说明两类语料的提取步骤、检索示例、词典参照和 AI 辅助边界。观点性表达按小组记录使用 ParaConc，四字格流程为拟定步骤。工具版本和检索日志可据实补录。
 
 ## GitHub Pages
 
 项目已包含 `.github/workflows/hugo.yaml`。推送到 `main` 后会由 GitHub Actions 构建并发布；首次使用前，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。Hugo 会在构建时生成 `public/`，该目录已加入 `.gitignore`，无需提交。使用 `hugo server` 在本地预览时，打开终端提示的地址（默认 `http://localhost:1313/`）。
 
 当前草稿分支另有 `.github/workflows/hugo-check.yaml`，推送到 `codex/**` 分支时只运行构建检查，不会部署网站。
+
+## 生态精灵导览与词典截图
+
+- 首页右下角的导览由 `layouts/partials/fairy-guide.html`、`fairy-figure.html` 和 `static/js/fairy-guide.js` 组成。点击后开始讲解，默认优先选择设备可用的英式英语语音，并逐句显示中文字幕。也可切换中文、暂停、跳句或关闭。讲解结束后精灵带星尘离场，仍可从首页重听。
+- 讲解词在 `data/fairy.json`。语音使用浏览器的语音合成功能，实际音色和口音取决于设备。若设备无法播放，访客可以逐句阅读。导览使用 `static/js/fairy-scene.js` 中的 Three.js 程序化 3D 角色，包含挥手、眨眼、翅膀摆动和星尘离场。嘴部随讲解状态轻微活动，未进行逐音素口型同步。WebGL 不可用时显示原创插画。Three.js 许可见 `static/js/vendor/THREE-LICENSE.txt`。
+- 词典查阅截图位于 `static/images/dictionary/`，对应词条链接和分析在 `data/research.json` 的 `dictionaryEvidence` 中。截图来自公开辞典词条，链接可放大查看。请保留来源，并核对后续新增截图的使用权限。
+- 过程页展示 KWIC 截图文字节选。小组可将实际检索截图保存为 `static/images/research/antconc-kwic.jpg` 或 `static/images/research/paraconc-search.jpg`，重新构建后页面会自动显示。

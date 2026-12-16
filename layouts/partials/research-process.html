@@ -1,132 +1,94 @@
 <section class="transparency-section" id="transparency" data-screen="transparency">
   <div class="wrap">
     <div class="section-heading">
-      <div><p class="section-index">05 / 过程透明</p><h2>语料怎样提取，分析依据什么</h2></div>
-      <p>查看观点性表达与四字格的提取步骤、检索记录示例和词典参照。案例出处已由小组核验。</p>
+      <div><p class="section-index">05 / 过程透明</p><h2>从原文到译文，我们怎样核对</h2></div>
+      <p>我们沿着中文原句寻找英文对应，记录筛选理由，再用辞书和上下文核对分析。</p>
     </div>
-    <div class="transparency-status">
-      <div><span>出处已核验</span><strong>{{ len (where hugo.Data.cases "verificationStatus" "出处已核验") }}</strong></div>
-      <div><span>当前展示案例</span><strong>{{ len hugo.Data.cases }}</strong></div>
-      <p>小组确认案例收录于《习近平谈治国理政》。逐条版次、篇章页码和英文版本记录可继续补录。</p>
+
+    <div class="process-intro">
+      <strong>语料来源</strong>
+      <p>本组案例选自《习近平谈治国理政》。小组已核验案例出处，所用中英文版次、篇章和页码将随记录继续补充。</p>
     </div>
-    <div class="research-guide" data-research-guide>
-      <div class="guide-portrait" aria-hidden="true">
-        <svg viewBox="0 0 120 120" role="presentation">
-          <circle cx="60" cy="60" r="57" fill="#e3ecdf"/>
-          <path d="M20 103 Q25 80 43 76 L77 76 Q95 80 101 103" fill="#557665"/>
-          <path d="M48 72 L48 83 Q60 92 72 83 L72 72" fill="#d5a98d"/>
-          <path d="M34 50 Q31 21 57 17 Q88 16 88 48 L82 65 L37 64Z" fill="#35463c"/>
-          <path d="M39 46 Q43 30 55 28 Q69 40 82 39 L81 58 Q78 76 60 79 Q42 76 39 58Z" fill="#e6bea3"/>
-          <path d="M39 45 Q42 23 57 23 Q71 37 84 38 Q78 18 59 19 Q36 21 35 47Z" fill="#35463c"/>
-          <path d="M47 51 Q51 48 55 51 M66 51 Q70 48 74 51" fill="none" stroke="#35463c" stroke-width="2" stroke-linecap="round"/>
-          <path d="M54 64 Q60 69 66 64" fill="none" stroke="#915e4d" stroke-width="2" stroke-linecap="round"/>
-          <path d="M43 78 L59 91 L77 78 L84 91 L72 108 L46 108 L35 91Z" fill="#688b77"/>
-        </svg>
-      </div>
-      <div class="guide-body">
-        <p class="eyebrow">语音导读</p><h3>听导读员介绍提取过程</h3>
-        <div class="guide-options" role="group" aria-label="选择导读内容">
-          {{ range $i, $item := hugo.Data.research.guide }}
-          <button type="button" data-guide-option data-guide-text="{{ $item.text }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $item.label }}</button>
-          {{ end }}
-        </div>
-        <p id="guide-transcript" aria-live="polite">{{ (index hugo.Data.research.guide 0).text }}</p>
-        <div class="guide-controls">
-          <button type="button" data-guide-play>播放语音</button>
-          <button type="button" data-guide-stop disabled>停止</button>
-          <span data-guide-status role="status">语音由浏览器朗读</span>
-        </div>
-      </div>
-    </div>
+
     <div class="research-block">
-      <h3>两类表达的提取过程</h3>
-      <p>展开查看各步骤。观点性表达采用小组提供的流程，四字格部分为拟定步骤，实际工具信息待补充。</p>
-      {{ range $i, $process := hugo.Data.research.processes }}
-      <details class="research-fold" {{ if eq $i 0 }}open{{ end }}>
-        <summary><strong>{{ $process.title }}</strong><span>{{ $process.status }}</span></summary>
-        <ol class="research-steps">
-          {{ range $process.steps }}<li><strong>{{ index . 0 }}</strong><p>{{ index . 1 }}</p></li>{{ end }}
-        </ol>
-      </details>
+      <h3>两类表达的提取</h3>
+      <p>两类语料的检索方式有所不同。展开步骤可查看我们怎样定位、核对和分析。</p>
+      {{ if fileExists "static/images/research/antconc-kwic.jpg" }}
+      <figure class="corpus-figure">
+        <a href="{{ "images/research/antconc-kwic.jpg" | relURL }}" target="_blank" rel="noopener">
+          <img src="{{ "images/research/antconc-kwic.jpg" | relURL }}" alt="小组的 AntConc KWIC 检索截图" loading="lazy">
+        </a>
+        <figcaption>AntConc 的 KWIC 检索记录 · 点击放大</figcaption>
+      </figure>
       {{ end }}
-    </div>
-    <div class="research-block">
-      <h3>从案例走一遍</h3>
-      <p>以下用现有案例演示检索与分析思路。检索词是操作示例，实际查询记录可由小组补充。</p>
-      <details class="research-fold">
-        <summary><strong>观点性表达　保护生态环境就是保护生产力</strong><span>查看步骤</span></summary>
-        <ol class="research-steps">
-          <li><strong>定位判断</strong><p>标出“就是”，保留前后两组平行句，归入政策判断。</p></li>
-          <li><strong>检索与对齐</strong><p>可用“保护生态环境就是保护生产力”定位中文，再核对同篇英文和上下文。</p></li>
-          <li><strong>比较表达</strong><p>案例材料中的 equates to 对应判断关系，enhancing productive forces 可与“发展生产力”比较。</p><a href="#vp-01">查看完整案例 ↗</a></li>
-        </ol>
-      </details>
-      <details class="research-fold">
-        <summary><strong>四字格　追根溯源</strong><span>查看步骤</span></summary>
-        <ol class="research-steps">
-          <li><strong>保留上下文</strong><p>记录“追根溯源、系统治疗”所在句，同时观察后面的批评表达。</p></li>
-          <li><strong>查词与检索</strong><p>查“追根溯源”，并以辞书中的相关表达“追本溯源”辅助辨义。回到对应英文核对句段。</p></li>
-          <li><strong>分析译法</strong><p>案例材料中的 identify the root causes 展开了查找根因的动作。root 也保留了部分根源意象。</p><a href="#idiom-03">查看完整案例 ↗</a></li>
-        </ol>
-      </details>
-    </div>
-    <div class="research-block">
-      <h3>怎样读检索结果</h3>
-      <p>小组提供的截图中可见 AntConc 的 KWIC 索引界面。小组文字步骤记录为 ParaConc，两者是不同软件。核对操作记录后可补充各自用途和版本。</p>
-      <div class="concordance-example">
-        <p class="eyebrow">截图文字摘录示例</p>
-        <p>搜索 <strong>clear water</strong> 时，截图显示两条命中。可以分别查看前后文和段落编号，再回到中文核对对应句。</p>
-        <div class="kwic-row"><span>drink</span><strong>clear water</strong><span>eat safe food</span></div>
-        <div class="kwic-row"><span>blue sky is happiness</span><strong>clear water</strong><span>is wealth</span></div>
-        <p class="research-note">索引命中用于定位。英文词组的出现次数不能直接视为中文表达的对应次数。</p>
-      </div>
-      <p class="research-links"><a href="https://www.paraconc.com/" target="_blank" rel="noopener">ParaConc 官方网站 ↗</a> <a href="https://www.laurenceanthony.net/software/antconc/" target="_blank" rel="noopener">AntConc 官方网站 ↗</a></p>
-    </div>
-    <div class="research-block" id="dictionary-references">
-      <h3>词典与术语参照</h3>
-      <p>中文辞书帮助辨认词义与用法，汉英术语表提供已有译法。译文的立场、情感和修辞效果还要结合完整句子与上下文分析。</p>
-      <div class="reference-sources">
-        {{ range hugo.Data.research.sources }}
-        {{ if and (ne .type "工具说明") (ne .type "例词") (ne .type "相关表达") (ne .type "同形词条") }}
-        <article><small>{{ .type }}</small><h4><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }} ↗</a></h4><p>{{ .scope }}</p></article>
-        {{ end }}
+      {{ if fileExists "static/images/research/paraconc-search.jpg" }}
+      <figure class="corpus-figure">
+        <a href="{{ "images/research/paraconc-search.jpg" | relURL }}" target="_blank" rel="noopener">
+          <img src="{{ "images/research/paraconc-search.jpg" | relURL }}" alt="小组的 ParaConc 检索截图" loading="lazy">
+        </a>
+        <figcaption>ParaConc 的平行语料检索记录 · 点击放大</figcaption>
+      </figure>
+      {{ end }}
+      <div class="process-folds">
+        {{ range $i, $process := hugo.Data.research.processes }}
+        <details class="research-fold" {{ if eq $i 0 }}open{{ end }}>
+          <summary><strong>{{ $process.title }}</strong><span>{{ $process.status }}</span></summary>
+          <ol class="research-steps">
+            {{ range $process.steps }}<li><strong>{{ index . 0 }}</strong><p>{{ index . 1 }}</p></li>{{ end }}
+          </ol>
+        </details>
         {{ end }}
       </div>
-      <details class="research-fold" open>
-        <summary><strong>如何验证一个词</strong><span>操作步骤</span></summary>
-        <ol class="research-steps">
-          <li><strong>选择参照</strong><p>政策术语先查中译外术语平台或汉英对照表。成语和常用词查中文辞书，必要时查纸本。</p></li>
-          <li><strong>检索原形</strong><p>先输入原文词语。繁体辞书使用繁体字查询。未找到时再查近义词和变体，记录检索日期及词条链接。</p></li>
-          <li><strong>核对义项</strong><p>区分同形词条、相关表达和例词，阅读释义与例句。纸本记录版次和页码。</p></li>
-          <li><strong>回到语境</strong><p>逐项比较中文句子、英文译文与上下文。记录哪些判断由词义支持，哪些来自语境分析。</p></li>
-        </ol>
-      </details>
-      <div class="reference-filters" role="group" aria-label="筛选词典参照案例">
-        <button type="button" data-reference-filter="all" aria-pressed="true">全部</button>
-        <button type="button" data-reference-filter="viewpoint" aria-pressed="false">观点性表达</button>
-        <button type="button" data-reference-filter="four-character" aria-pressed="false">四字格</button>
-      </div>
-      <div class="reference-list">
-        {{ range hugo.Data.research.references }}
-        {{ $ref := .ref }}{{ $lookup := .lookup }}
-        <article class="reference-entry" data-reference-kind="{{ .kind }}">
-          <div class="reference-title"><h4>{{ .term }}</h4><a href="#{{ .caseId }}">查看案例 ↗</a></div>
-          <p><b>参照情况</b> {{ .reference }}</p>
-          <p><b>词义或语境证据</b> {{ .evidence }}</p>
-          <p><b>翻译分析</b> {{ .analysis }}</p>
-          <p class="research-note"><b>分析边界</b> {{ .limit }}</p>
-          <div class="research-links">
-            {{ if $ref }}{{ range where hugo.Data.research.sources "id" $ref }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }} ↗</a>{{ end }}{{ end }}
-            {{ range where hugo.Data.research.sources "id" $lookup }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }} ↗</a>{{ end }}
+      <details class="research-fold">
+        <summary><strong>怎样读一次 KWIC 检索</strong><span>检索记录节选</span></summary>
+        <div class="kwic-example">
+          <p>小组提供的 AntConc 截图中，检索 <strong>clear water</strong> 得到两条命中。下面节选左右语境。我们再回到对应中文和段落编号，确认各句的译法。</p>
+          <div class="kwic-table" lang="en">
+            <div><span>Left context</span><span>Hit</span><span>Right context</span></div>
+            <div><span>drink</span><strong>clear water</strong><span>eat safe food</span></div>
+            <div><span>blue sky is happiness</span><strong>clear water</strong><span>is wealth</span></div>
           </div>
+          <p class="research-note">这里是截图文字节选。英文命中次数不等于中英文一一对应的次数。</p>
+        </div>
+      </details>
+      <p class="research-links"><a href="https://www.paraconc.com/" target="_blank" rel="noopener">ParaConc 官网 ↗</a><a href="https://www.laurenceanthony.net/software/antconc/" target="_blank" rel="noopener">AntConc 官网 ↗</a></p>
+    </div>
+
+    <div class="research-block" id="dictionary-references">
+      <h3>词典复核</h3>
+      <p>我们先查原词的义项，再回到句子比较译文。辞书能帮助确认词义，立场和语气还要结合上下文判断。</p>
+      <div class="dictionary-evidence">
+        {{ range hugo.Data.research.dictionaryEvidence }}
+        <article class="dictionary-card">
+          <p class="dictionary-kind">{{ .kind }}</p>
+          <h4>{{ .term }}</h4>
+          <a class="dictionary-image" href="{{ .image | relURL }}" target="_blank" rel="noopener" aria-label="放大查看{{ .term }}辞典截图">
+            <img src="{{ .image | relURL }}" alt="{{ .label }}中“{{ .term }}”的词条与释义截图" loading="lazy">
+          </a>
+          <p>{{ .note }}</p>
+          <a class="dictionary-source" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}原词条 ↗</a>
         </article>
         {{ end }}
       </div>
-    </div>
-    <div class="research-block">
-      <h3>人工复核与 AI 使用</h3>
-      <p>{{ hugo.Data.process.ai.disclosure }}</p>
-      <p class="research-note">{{ hugo.Data.process.ai.recordRule }}</p>
+      <details class="research-fold">
+        <summary><strong>怎样自己复核</strong><span>查词与记录</span></summary>
+        <ol class="research-steps">
+          <li><strong>查原词</strong><p>打开辞典，输入原文词语。繁体辞书可用繁体字检索，核对词形、义项和例句。</p></li>
+          <li><strong>查不到时</strong><p>再查相关表达或拆分关键词，标明是近义词、例词还是独立词条。例如“追本溯源”可辅助理解“追根溯源”，两者的词形不同。</p></li>
+          <li><strong>核对译法</strong><p>政策术语可参考中国翻译协会的汉英对照表。我们记录出处、链接和查阅结果，再与书中英文原句比较。术语表中的译法可能与所用版本不同。</p></li>
+          <li><strong>写明依据</strong><p>词义由辞书支持，语气、意象与立场的变化由句法和上下文分析。未查到原词时，保留这一说明。</p></li>
+        </ol>
+      </details>
+      <details class="research-fold">
+        <summary><strong>参照书目与术语表</strong><span>打开来源</span></summary>
+        <div class="reference-sources">
+          <article><small>中文辞书</small><h4><a href="https://dict.revised.moe.edu.tw/" target="_blank" rel="noopener">《重编国语辞典修订本》↗</a></h4><p>教育主管部门编修，在线查询词义与例证。</p></article>
+          <article><small>汉英术语</small><h4><a href="https://www.tac-online.org.cn/2020-06/08/content_42992351.html" target="_blank" rel="noopener">中国时政术语汉英对照 ↗</a></h4><p>中国翻译协会发布，可对照生态文明领域的术语译法。</p></article>
+          <article><small>中文纸本</small><h4><a href="https://www.cp.com.cn/book/6afc8cd8-c.html" target="_blank" rel="noopener">《现代汉语词典》第7版 ↗</a></h4><p>链接为出版社书目页，具体义项需查所用版本。</p></article>
+          <article><small>中文纸本</small><h4><a href="https://www.cp.com.cn/book/a83b8cf6-d.html" target="_blank" rel="noopener">《新华成语词典》第2版 ↗</a></h4><p>链接为出版社书目页，成语释义需查原书。</p></article>
+          <article><small>术语检索</small><h4><a href="https://terms.tac-online.org.cn/" target="_blank" rel="noopener">中译外术语检索平台 ↗</a></h4><p>按词检索后核对词条来源及适用语境。</p></article>
+        </div>
+      </details>
     </div>
   </div>
 </section>
