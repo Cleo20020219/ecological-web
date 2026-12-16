@@ -57,6 +57,6 @@ Windows 可在 PowerShell 中运行 `winget install -e --id Hugo.Hugo` 安装 Hu
 - 首页右下角的导览由 `layouts/partials/fairy-guide.html`、`fairy-figure.html` 和 `static/js/fairy-guide.js` 组成。封面和导览使用同一张精灵图。点击后精灵飞入，讲解结束后向上飞离并留下金色星尘。系统启用减少动态效果时会跳过飞行动画。
 - 中英文讲解均为预生成的连续合成音轨，字幕随播放时间切换。访客可以暂停、跳句、重听或切换语言。音频加载失败时尝试设备语音。
 - 讲解词和字幕时间点保存在 `data/fairy.json`。使用 Kokoro、PyTorch、spaCy 的 `en_core_web_sm`、`misaki[zh]` 和 FFmpeg 后，分别运行 `python scripts/build-guide-audio.py` 与 `python scripts/build-guide-zh.py` 可更新音轨和时间点。首次运行需下载公开模型。语音来源见 `static/audio/fairy/CREDITS.txt`。
-- 精灵采用封面插画配合飞入、浮动和离场动画，不包含可转动的三维骨骼或逐音素口型。原图位于 `static/images/fairy/ecology-guide.webp`。
+- 精灵的飞入、离场和星尘使用开源 Motion 的 animate 与 stagger，按本站布局调整路径和时序。库及 MIT 许可分别位于 `static/js/vendor/motion-15.0.3.js` 和 `MOTION-LICENSE.md`。精灵采用封面插画配合浮动动画，不包含可转动的三维骨骼或逐音素口型。原图位于 `static/images/fairy/ecology-guide.webp`。
 - 词典查阅截图位于 `static/images/dictionary/`，对应词条链接和分析在 `data/research.json` 的 `dictionaryEvidence` 中。截图来自公开辞典词条，链接可放大查看。请保留来源，并核对后续新增截图的使用权限。
 - 过程页在观点性表达和四字格各自的步骤说明前，按小组提供的顺序显示四张检索截图。点击图片可查看原图。截图信息在 `data/research.json` 的 `processes[].screenshots` 中维护，原图位于 `static/images/research/`。
