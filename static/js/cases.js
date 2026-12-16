@@ -37,7 +37,7 @@
       if (show) visible += 1;
     });
 
-    if (countLabel) countLabel.textContent = `当前显示 ${visible} 条候选案例 · 来源和译本待核验`;
+    if (countLabel) countLabel.textContent = `当前显示 ${visible} 条案例 · 出处已由小组核验`;
     if (emptyState) emptyState.hidden = visible > 0;
     if (activeThread) {
       const hasExplicitLinks = activeThread.caseIds.size > 0;

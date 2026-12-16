@@ -1,0 +1,255 @@
+{
+  "sources": [
+    {
+      "id": "tac",
+      "name": "中国翻译协会中译外术语检索平台",
+      "type": "中外术语检索",
+      "url": "https://terms.tac-online.org.cn/",
+      "scope": "可按中英文检索术语，查看词条来源及语言。只引用对应语种和实际命中的词条。"
+    },
+    {
+      "id": "glossary",
+      "name": "中国时政术语汉英对照（2012—2018年）",
+      "type": "汉英对照表",
+      "url": "https://www.tac-online.org.cn/2020-06/08/content_42992351.html",
+      "scope": "中国翻译协会发布，生态文明领域第 2、3 条可直接查阅。适合对照政策表述的译法。"
+    },
+    {
+      "id": "moe",
+      "name": "教育部《重编国语辞典修订本》",
+      "type": "中文辞书",
+      "url": "https://dict.revised.moe.edu.tw/",
+      "scope": "台湾地区教育主管部门编修，使用繁体字。可查词义、例证和用法，需结合本项目语境判断。"
+    },
+    {
+      "id": "concise",
+      "name": "教育部《国语辞典简编本》",
+      "type": "中文辞书",
+      "url": "https://dict.concised.moe.edu.tw/",
+      "scope": "台湾地区教育主管部门编修。可查看常用词义和例词，例词不等于独立词条。"
+    },
+    {
+      "id": "modern",
+      "name": "《现代汉语词典》第7版",
+      "type": "纸本辞书",
+      "url": "https://www.cp.com.cn/book/6afc8cd8-c.html",
+      "scope": "中国社会科学院语言研究所词典编辑室编，商务印书馆出版。此链接为出版社书目页，具体词义须查所用纸本或合法授权版本。"
+    },
+    {
+      "id": "idioms",
+      "name": "《新华成语词典》第2版",
+      "type": "纸本辞书",
+      "url": "https://www.cp.com.cn/book/a83b8cf6-d.html",
+      "scope": "商务印书馆出版。出版社书目页可核对书目信息，词条须查所用版本。"
+    },
+    {
+      "id": "paraconc",
+      "name": "ParaConc 官方网站",
+      "type": "工具说明",
+      "url": "https://www.paraconc.com/",
+      "scope": "双语或多语索引软件，供平行语料检索。"
+    },
+    {
+      "id": "antconc",
+      "name": "AntConc 官方网站",
+      "type": "工具说明",
+      "url": "https://www.laurenceanthony.net/software/antconc/",
+      "scope": "提供词语索引等功能。小组截图界面显示 AntConc，实际使用软件及版本请结合操作记录补录。"
+    },
+    {
+      "id": "blue",
+      "name": "《国语辞典简编本》“蓝”",
+      "type": "例词",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=13743&la=0&powerMode=0",
+      "scope": "“藍天白雲”见于“藍”字条的例词。"
+    },
+    {
+      "id": "root",
+      "name": "《重编国语辞典修订本》“追本溯源”",
+      "type": "相关表达",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=119058&la=0&powerMode=0",
+      "scope": "相关表达，不能当作“追根溯源”的同形词条。"
+    },
+    {
+      "id": "head",
+      "name": "《重编国语辞典修订本》“头痛医头，脚痛医脚”",
+      "type": "同形词条",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=50759&la=0&powerMode=0",
+      "scope": "繁体词条可查看释义及例句。"
+    },
+    {
+      "id": "rest",
+      "name": "《重编国语辞典修订本》“休养生息”",
+      "type": "同形词条",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=107372&la=0&powerMode=0",
+      "scope": "繁体词条的释义和例证可供比较。"
+    }
+  ],
+  "references": [
+    {
+      "caseId": "vp-01",
+      "kind": "viewpoint",
+      "term": "就是、生产力",
+      "ref": "",
+      "reference": "尚未核对同形词条。可用《现代汉语词典》查“就是”“生产力”的相关义项。",
+      "evidence": "这两处“就是”连接生态保护与生产力，构成肯定判断。",
+      "analysis": "结合上下文比较两组平行结构与 equates to。再比较“发展”和 enhancing 的语义范围。",
+      "limit": "词典可帮助辨义，等同判断和译文效果来自句法及上下文分析。",
+      "lookup": "modern"
+    },
+    {
+      "caseId": "vp-02",
+      "kind": "viewpoint",
+      "term": "最公平、最普惠",
+      "ref": "",
+      "reference": "尚未核得对应整个短语的词条。可在《现代汉语词典》中分别查“公平”“普惠”“最”。",
+      "evidence": "两处“最”是程度信号，须与英文各自对应。",
+      "analysis": "案例卡中 a fair 与 the most inclusive 的程度标记不同。逐项比较后再判断评价力度。",
+      "limit": "不凭词典确定整句褒贬。译文版本变化也会影响判断。",
+      "lookup": "modern"
+    },
+    {
+      "caseId": "vp-03",
+      "kind": "viewpoint",
+      "term": "生命共同体、必须",
+      "ref": "glossary",
+      "reference": "时政术语表第 3 条收录“人与自然和谐共生”，提供相关政策表述的英文参照。",
+      "evidence": "该条译为 harmony between man and nature，与本案例“生命共同体”不是同一词条。",
+      "analysis": "结合原句的“必须”与 must 判断要求力度，观察 we, as human beings 对行动主体的处理。",
+      "limit": "相关术语只作语境参照。不能用第 3 条替代本句译文。",
+      "lookup": "modern"
+    },
+    {
+      "caseId": "vp-04",
+      "kind": "viewpoint",
+      "term": "无法抗拒的规律、伤及自身",
+      "ref": "",
+      "reference": "尚未核得可直接对应整句的词典条目。可分别查“规律”“抗拒”等词的义项。",
+      "evidence": "“最终会”与“无法抗拒”共同表达后果的必然性。",
+      "analysis": "比较 will eventually、return to haunt us 和 a reality we have to face 在警示与必然性方面的表达。",
+      "limit": "立场判断来自整句语境。不能把分析当作词典释义。",
+      "lookup": "modern"
+    },
+    {
+      "caseId": "idiom-01",
+      "kind": "four-character",
+      "term": "绿水青山就是金山银山",
+      "ref": "glossary",
+      "reference": "时政术语表生态文明领域第 2 条收录同一句，译为 Lucid waters and lush mountains are invaluable assets.",
+      "evidence": "案例卡所列为 Clear waters and green mountains are invaluable assets，两个版本的形容词不同。",
+      "analysis": "可比较自然意象和 invaluable assets 的价值表达。最终分析须注明所采用的书本译文及版次。",
+      "limit": "术语表提供另一出处的译法，不能据此认定案例卡逐字采用同一版本。",
+      "lookup": "glossary"
+    },
+    {
+      "caseId": "idiom-02",
+      "kind": "four-character",
+      "term": "蓝天白云",
+      "ref": "blue",
+      "reference": "《国语辞典简编本》在“蓝”字条下把“藍天白雲”列为例词。",
+      "evidence": "这是例词，不是已确认的独立成语词条。",
+      "analysis": "对照案例中的 Blue skies are returning，观察蓝天意象和动态表达，白云没有单独出现。",
+      "limit": "例词能支持搭配用法，情感和画面变化由上下文分析。",
+      "lookup": "concise"
+    },
+    {
+      "caseId": "idiom-03",
+      "kind": "four-character",
+      "term": "追根溯源",
+      "ref": "root",
+      "reference": "《重编国语辞典修订本》可查到相关表达“追本溯源”。",
+      "evidence": "两者字形不同。本次未核得“追根溯源”的同形词条。",
+      "analysis": "以相关词的追查根源义为参照，对照 identify the root causes，分析动作和原因如何展开。",
+      "limit": "相关词不能视为同一词条。还应查所用《新华成语词典》版本并记录结果。",
+      "lookup": "idioms"
+    },
+    {
+      "caseId": "idiom-04",
+      "kind": "four-character",
+      "term": "头痛医头、脚痛医脚",
+      "ref": "head",
+      "reference": "《重编国语辞典修订本》收录“頭痛醫頭，腳痛醫腳”，释义指只顾眼前、未通盘解决问题。",
+      "evidence": "词条可支持对片面处理问题的理解。",
+      "analysis": "对照 stopgap measures，观察身体意象与对举如何转为对权宜措施的概括。",
+      "limit": "stopgap 强调临时性，词条强调缺乏通盘考虑，需结合上下文解释差异。",
+      "lookup": "head"
+    },
+    {
+      "caseId": "idiom-05",
+      "kind": "four-character",
+      "term": "休养生息",
+      "ref": "rest",
+      "reference": "《重编国语辞典修订本》收录“休養生息”，所列义项涉及战乱后恢复民力。",
+      "evidence": "词典提供人的休整恢复语境，案例将该表达用于草原森林河流湖泊。",
+      "analysis": "对照 rehabilitation，分析拟人化的休整意象怎样转为生态修复表达。",
+      "limit": "生态用法是结合本句作出的语境分析，不能写成词典原有的生态义项。",
+      "lookup": "rest"
+    }
+  ],
+  "processes": [
+    {
+      "kind": "viewpoint",
+      "title": "观点性表达怎样提取",
+      "status": "小组提供的实际步骤",
+      "steps": [
+        [
+          "确定文本范围",
+          "使用小组选定的《习近平谈治国理政》中文本和对应英文文本，登记卷次、版次与篇章。"
+        ],
+        [
+          "辅助分类与筛选",
+          "借助 AI 对中文句子分类，定位生态发展相关的判断、评价、倡议和警示。逐条阅读上下文，记录筛选理由。"
+        ],
+        [
+          "在语料中检索",
+          "打开小组记录的 ParaConc，使用筛选出的中文句子检索对应英文。遇到长句未命中，可缩短检索片段并记录改动。"
+        ],
+        [
+          "核对中英对应",
+          "查看命中位置及上下文，检查一对多、多对一和重复命中，回到对应篇章核对原文与译文。"
+        ],
+        [
+          "汇总并分析",
+          "汇总中英对照句及出处，再标注立场信号、译文措辞和表达效果。由组员复核并记录修改。"
+        ]
+      ]
+    },
+    {
+      "kind": "four-character",
+      "title": "四字格怎样提取",
+      "status": "拟定流程，待小组补充实际软件与记录",
+      "steps": [
+        [
+          "确定候选范围",
+          "在选定中文文本中标出与生态发展相关的四字表达，保留完整句子和前后文。"
+        ],
+        [
+          "分类与筛选",
+          "区分成语、惯用语、政策术语和一般四字词语。记录分类依据，避免把所有四字表达都称为成语。"
+        ],
+        [
+          "检索英文对应",
+          "拟用平行语料检索工具定位英文。先查完整表达所在句，必要时用短语检索，再核对篇章。实际工具名称与版本待补。"
+        ],
+        [
+          "对齐并复核",
+          "记录中文表达、完整句、对应英文、卷次篇页和检索位置。检查省译、展开、语序变化与重复命中。"
+        ],
+        [
+          "分析表达效果",
+          "结合辞书词义与本句语境，比较意象、褒贬、节奏和译文选择。记录有依据的观察和仍需判断之处。"
+        ]
+      ]
+    }
+  ],
+  "guide": [
+    {
+      "label": "观点性表达",
+      "text": "先在中文文本中辨认判断、评价、倡议和警示。小组借助 AI 分类定位，再用 ParaConc 检索对应英文。核对上下文后，汇总句对并分析立场与译词。"
+    },
+    {
+      "label": "四字格",
+      "text": "先找出与生态发展有关的四字表达，区分成语、惯用语、政策术语和一般四字词语。随后查找对应英文，结合辞书和上下文观察意象及语气。具体提取软件还需小组补充。"
+    }
+  ]
+}

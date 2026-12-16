@@ -97,7 +97,7 @@
   <div class="wrap">
     <div class="section-heading">
       <div><p class="section-index">01 / 核心研究对象</p><h2>观点与四字格怎样表达立场</h2></div>
-      <p>完整保留案例材料中的翻译观察。现有 9 条是候选样本，不代表已穷尽语料；出处与英译版本仍待核验。</p>
+      <p>完整保留案例材料中的翻译观察。现有 9 条是候选样本，不代表已穷尽语料；出处已由小组核验，英文版次与页码记录待补录。</p>
     </div>
     <div class="case-selection-note"><strong>为什么选这些案例？</strong><p>优先选取立场信号较清楚、且中英表达之间存在可讨论处理的句段：观点表达覆盖判断、评价、倡议和警示；四字格覆盖自然意象、价值判断、褒贬色彩与成语隐喻。这样便于从“原文态度—译文措辞—表达效果”逐步归纳方法。当前案例来自小组已整理材料；候选语料总量和最终筛选标准尚待补齐，因此这里不把 9 条说成全部样本。</p></div>
     <div class="case-tools" role="search">
@@ -122,7 +122,7 @@
       <button type="button" data-reading-mode="english" aria-pressed="false">只看英文</button>
       <span id="reading-mode-status" class="reading-mode-status" aria-live="polite">当前：中英对照</span>
     </div>
-    <p id="case-count" class="case-count" aria-live="polite">当前显示 9 条候选案例 · 全部待逐条核验</p>
+    <p id="case-count" class="case-count" aria-live="polite">当前显示 9 条案例 · 出处已由小组核验</p>
     <div class="case-grid" id="case-list" data-reading-mode="compare">
       {{ range hugo.Data.cases }}
       <article class="case-card" id="{{ .id }}" data-case data-case-id="{{ .id }}" data-verification-status="{{ .verificationStatus }}" data-category="{{ .category }}" data-tone="{{ .tone }}" data-search="{{ delimit (slice .categoryLabel .theme .chineseOriginal .publishedEnglish .function .stanceOrTone .translationObservation .readerNote .selectionReason) " " }}">
@@ -130,7 +130,7 @@
         <div class="case-theme"><span>主题</span><strong>{{ .theme }}</strong></div>
         <div class="case-pair">
           <div class="quote-panel"><small>中文原文</small><p>{{ if .focusExpression }}{{ $parts := split .chineseOriginal .focusExpression }}{{ if gt (len $parts) 1 }}{{ index $parts 0 }}<strong class="marked-idiom">{{ .focusExpression }}</strong>{{ index $parts 1 }}{{ else }}{{ .chineseOriginal }}{{ end }}{{ else }}{{ .chineseOriginal }}{{ end }}</p></div>
-          <div class="quote-panel quote-english"><small>材料所列英文译文（待核）</small><p>{{ .publishedEnglish }}</p></div>
+          <div class="quote-panel quote-english"><small>案例材料所列英文译文</small><p>{{ .publishedEnglish }}</p></div>
         </div>
         <div class="case-polarity case-polarity-{{ .tone }}"><span>{{ .toneLabel }}</span><small>立场信号</small>{{ range .toneSignals }}<b>{{ . }}</b>{{ end }}</div>
         <p class="case-selection-reason"><b>入选角度</b>{{ .selectionReason }}</p>
@@ -141,7 +141,7 @@
         </div>
         <p class="reader-note"><b>读者提示</b>{{ .readerNote }}</p>
         <details class="source-details"><summary>出处与版本信息 <span>+</span></summary>
-          <dl><dt>来源</dt><dd>{{ .sourceTitle }}</dd><dt>版本</dt><dd>{{ .edition }}</dd><dt>篇章</dt><dd>{{ .chapter }}</dd><dt>页码</dt><dd>{{ .page }}</dd><dt>在线参考</dt><dd>{{ if .sourceUrl }}<a href="{{ .sourceUrl }}" target="_blank" rel="noopener">{{ .sourceLinkLabel | default "打开来源 ↗" }}</a>{{ else }}在线参考暂缓：来源链接待重新核验{{ end }}{{ if .sourceUrlSecondary }}<br><a href="{{ .sourceUrlSecondary }}" target="_blank" rel="noopener">{{ .sourceLinkSecondaryLabel | default "补充来源 ↗" }}</a>{{ end }}</dd></dl>
+          <dl><dt>来源</dt><dd>{{ .sourceTitle }}</dd><dt>版本</dt><dd>{{ .edition }}</dd><dt>篇章</dt><dd>{{ .chapter }}</dd><dt>页码</dt><dd>{{ .page }}</dd><dt>在线参考</dt><dd>{{ if .sourceUrl }}<a href="{{ .sourceUrl }}" target="_blank" rel="noopener">{{ .sourceLinkLabel | default "打开来源 ↗" }}</a>{{ else }}在线链接暂未提供{{ end }}{{ if .sourceUrlSecondary }}<br><a href="{{ .sourceUrlSecondary }}" target="_blank" rel="noopener">{{ .sourceLinkSecondaryLabel | default "补充来源 ↗" }}</a>{{ end }}</dd></dl>
         </details>
       </article>
       {{ end }}
@@ -152,7 +152,7 @@
 
 <section class="challenge-section" id="challenge" data-screen="challenge">
   <div class="wrap">
-    <div class="section-heading"><div><p class="section-index">03 / 传播互动 · ECO CHALLENGE</p><h2>读懂观点，再看译法</h2></div><p>闯关是面向读者的传播端体验，与案例分析和策略归纳相互补充。题目根据当前案例卡编写，英译及出处尚待原书核验。</p></div>
+    <div class="section-heading"><div><p class="section-index">03 / 传播互动 · ECO CHALLENGE</p><h2>读懂观点，再看译法</h2></div><p>闯关是面向读者的传播端体验，与案例分析和策略归纳相互补充。题目根据当前案例卡编写，案例出处已由小组核验。</p></div>
     <div class="challenge-note"><strong>轻量演示版</strong><span>两种模式各 2 题，不计时、不排名。题目用来展示互动形式，后续可随核验后的案例扩充。</span></div>
     <div class="challenge-modes" id="challenge-modes">
       <button type="button" class="challenge-mode" data-start-quiz="viewpoint"><span>MODE 01</span><strong>生态观点了解</strong><small>读一段案例，判断它表达怎样的生态发展观点。</small><b>开始这一组 →</b></button>
@@ -162,44 +162,7 @@
   </div>
 </section>
 
-<section class="transparency-section" id="transparency" data-screen="transparency">
-  <div class="wrap">
-    <div class="section-heading">
-      <div><p class="section-index">03 / 过程透明</p><h2>每个案例，都能找到来路</h2></div>
-      <p>记录语料如何检索、提取、对照和核验。检索日志补齐前，不把候选材料写成研究结果。</p>
-    </div>
-    <div class="transparency-status">
-      {{ $verifiedCases := where hugo.Data.cases "verificationStatus" "已核验" }}
-      <div><span>已核验案例</span><strong>{{ len $verifiedCases }}</strong></div>
-      <div><span>当前候选案例</span><strong>{{ len hugo.Data.cases }}</strong></div>
-      <p>其中 4 条观点性表达、5 条四字格 / 成语，来自小组当前提交的案例材料；不是完整候选语料总量，后续按确定的版本和筛选标准补录。</p>
-    </div>
-    <div class="process-steps">
-      {{ range hugo.Data.process.steps }}
-      <article class="process-step">
-        <span class="step-number">{{ .number }}</span>
-        <div><p class="step-status">{{ .status }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p><small>过程记录：{{ .record }}</small></div>
-      </article>
-      {{ end }}
-    </div>
-    <div class="transparency-details">
-      <article class="transparency-card">
-        <p class="eyebrow">检索与提取工具</p>
-        <h3>{{ hugo.Data.process.tools.title }}</h3>
-        <p>{{ hugo.Data.process.tools.guidance }}</p>
-        <div class="log-field"><b>本项目实际使用工具 / 版本</b><span>{{ hugo.Data.process.tools.actual }}</span></div>
-        <div class="log-field"><b>检索词、日期与范围</b><span>{{ hugo.Data.process.tools.searchLog }}</span></div>
-      </article>
-      <article class="transparency-card ai-disclosure">
-        <p class="eyebrow">AI 使用说明</p>
-        <h3>辅助搭建页面，研究材料回到原始文本</h3>
-        <p>{{ hugo.Data.process.ai.disclosure }}</p>
-        <div class="ai-boundary"><b>记录原则</b><span>{{ hugo.Data.process.ai.recordRule }}</span></div>
-      </article>
-    </div>
-    <p class="transparency-footnote">每条案例只有在中文原文、正式英文译文、版本与篇章页码完成核对后，才可将状态改为“已核验”。未核验材料只作为候选或待录入项展示。</p>
-  </div>
-</section>
+{{ partial "research-process.html" . }}
 
 <section class="strategy-section wrap" id="strategies" data-screen="strategies">
   <div class="section-heading">
@@ -265,4 +228,5 @@
 <script src="{{ "js/screens.js" | relURL }}?v=20261214-1" defer></script>
 <script src="{{ "js/cases.js" | relURL }}?v=20261214-1" defer></script>
 <script src="{{ "js/learning.js" | relURL }}?v=20261214-1" defer></script>
+<script src="{{ "js/research.js" | relURL }}?v=20261216-1" defer></script>
 {{ end }}
