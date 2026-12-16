@@ -905,3 +905,13 @@ body[data-current-screen]:not([data-current-screen="home"]) .fairy-guide { displ
 @media (prefers-reduced-motion: reduce) {
   .fairy-guide *, .fairy-guide *::before, .fairy-guide *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Original research screenshots */
+.research-screenshots { margin: 18px 0 22px; }
+.research-screenshots h4 { margin: 0; color: var(--deep); font: 600 18px/1.5 var(--serif); }
+.screenshot-hint { margin: 3px 0 14px; color: var(--muted); font-size: 13px; }
+.research-screenshot { margin: 0 0 18px; }
+.research-screenshot a { display: block; border: 1px solid var(--line); background: #fff; }
+.research-screenshot img { display: block; width: 100%; height: auto; }
+.research-screenshot figcaption { margin-top: 5px; color: #425648; font-size: 13px; line-height: 1.5; }
+.research-screenshot figcaption span { margin-right: 5px; color: var(--green); font-weight: 600; }

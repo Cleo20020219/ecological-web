@@ -212,6 +212,32 @@
           "查词与分析",
           "我们查阅关键词的词典义项，并用时政术语表补充译法参照。再比较判断、程度和情态如何进入英文，记录词义依据与语境判断。"
         ]
+      ],
+      "screenshots": [
+        {
+          "image": "images/research/viewpoint-01.webp",
+          "caption": "environment · 英文检索与中文语段",
+          "width": 2048,
+          "height": 1033
+        },
+        {
+          "image": "images/research/viewpoint-02.webp",
+          "caption": "public · 英文检索与中文语段",
+          "width": 2048,
+          "height": 1024
+        },
+        {
+          "image": "images/research/viewpoint-03.webp",
+          "caption": "nature · 英文语境与编号语段",
+          "width": 2048,
+          "height": 1077
+        },
+        {
+          "image": "images/research/viewpoint-04.webp",
+          "caption": "nature · 自然相关语境节选",
+          "width": 2048,
+          "height": 1109
+        }
       ]
     },
     {
@@ -243,6 +269,32 @@
           "筛选并复核",
           "我们选取能体现意象、评价或翻译处理差异的案例，查辞书核对词义和用法，再比较英文措辞、语气和修辞效果。未查到同形词条时，记录相关词条与分析依据。"
         ]
+      ],
+      "screenshots": [
+        {
+          "image": "images/research/four-character-01.webp",
+          "caption": "clear water · KWIC 命中",
+          "width": 2047,
+          "height": 1280
+        },
+        {
+          "image": "images/research/four-character-02.webp",
+          "caption": "clear water · 语料文件对照",
+          "width": 2048,
+          "height": 1267
+        },
+        {
+          "image": "images/research/four-character-03.webp",
+          "caption": "beautiful China · KWIC 语境",
+          "width": 2047,
+          "height": 1280
+        },
+        {
+          "image": "images/research/four-character-04.webp",
+          "caption": "grasslands · KWIC 语境",
+          "width": 2047,
+          "height": 1280
+        }
       ]
     }
   ],

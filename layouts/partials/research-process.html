@@ -13,26 +13,24 @@
     <div class="research-block">
       <h3>两类表达的提取</h3>
       <p>两类语料的检索方式有所不同。展开步骤可查看我们怎样定位、核对和分析。</p>
-      {{ if fileExists "static/images/research/antconc-kwic.jpg" }}
-      <figure class="corpus-figure">
-        <a href="{{ "images/research/antconc-kwic.jpg" | relURL }}" target="_blank" rel="noopener">
-          <img src="{{ "images/research/antconc-kwic.jpg" | relURL }}" alt="小组的 AntConc KWIC 检索截图" loading="lazy">
-        </a>
-        <figcaption>AntConc 的 KWIC 检索记录 · 点击放大</figcaption>
-      </figure>
-      {{ end }}
-      {{ if fileExists "static/images/research/paraconc-search.jpg" }}
-      <figure class="corpus-figure">
-        <a href="{{ "images/research/paraconc-search.jpg" | relURL }}" target="_blank" rel="noopener">
-          <img src="{{ "images/research/paraconc-search.jpg" | relURL }}" alt="小组的 ParaConc 检索截图" loading="lazy">
-        </a>
-        <figcaption>ParaConc 的平行语料检索记录 · 点击放大</figcaption>
-      </figure>
-      {{ end }}
       <div class="process-folds">
         {{ range $i, $process := hugo.Data.research.processes }}
         <details class="research-fold" {{ if eq $i 0 }}open{{ end }}>
           <summary><strong>{{ $process.title }}</strong><span>{{ $process.status }}</span></summary>
+          {{ with $process.screenshots }}
+          <div class="research-screenshots">
+            <h4>检索截图</h4>
+            <p class="screenshot-hint">按小组提供的顺序展示。点击图片可查看原图。</p>
+            {{ range $n, $shot := . }}
+            <figure class="research-screenshot">
+              <a href="{{ $shot.image | relURL }}" target="_blank" rel="noopener" aria-label="放大查看{{ $process.title }}截图 {{ add $n 1 }}">
+                <img src="{{ $shot.image | relURL }}" alt="{{ $process.title }}截图 {{ add $n 1 }}，{{ $shot.caption }}" width="{{ $shot.width }}" height="{{ $shot.height }}" loading="lazy" decoding="async">
+              </a>
+              <figcaption><span>图 {{ add $n 1 }}</span> {{ $shot.caption }}</figcaption>
+            </figure>
+            {{ end }}
+          </div>
+          {{ end }}
           <ol class="research-steps">
             {{ range $process.steps }}<li><strong>{{ index . 0 }}</strong><p>{{ index . 1 }}</p></li>{{ end }}
           </ol>
