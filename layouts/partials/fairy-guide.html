@@ -14,7 +14,6 @@
     </div>
     <div class="fairy-stage" aria-hidden="true">
       {{ partial "fairy-figure.html" . }}
-      <div class="fairy-canvas" data-fairy-canvas></div>
       <span class="fairy-spark fairy-spark-one">✦</span><span class="fairy-spark fairy-spark-two">✧</span><span class="fairy-spark fairy-spark-three">✦</span>
     </div>
     <div class="fairy-caption">
@@ -30,12 +29,7 @@
     <p class="fairy-status" data-fairy-status role="status"></p>
     <a class="fairy-voice-credit" href="{{ "audio/fairy/CREDITS.txt" | relURL }}" target="_blank" rel="noopener">语音来源</a>
   </section>
-  <div class="fairy-farewell" aria-hidden="true">
-    {{ partial "fairy-figure.html" . }}
-    <div class="fairy-flight-canvas" data-fairy-flight></div>
-    <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
-  </div>
   <ol data-fairy-scenes hidden>
-    {{ range hugo.Data.fairy.scenes }}<li data-en="{{ .en }}" data-zh="{{ .zh }}" data-start="{{ .start }}"></li>{{ end }}
+    {{ range hugo.Data.fairy.scenes }}<li data-en="{{ .en }}" data-zh="{{ .zh }}" data-start="{{ .start }}" data-zh-start="{{ .zhStart }}"></li>{{ end }}
   </ol>
 </aside>
