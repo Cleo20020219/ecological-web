@@ -2,6 +2,7 @@
   const guide = document.querySelector("[data-fairy-guide]");
   if (!guide) return;
   const sceneModuleUrl = new URL("./fairy-scene.js", document.currentScript.src).href;
+  const audioBase = new URL("../audio/fairy/", document.currentScript.src).href;
   const panel = guide.querySelector("#fairy-panel");
   const stage = guide.querySelector(".fairy-stage");
   const canvasHost = guide.querySelector("[data-fairy-canvas]");
@@ -30,6 +31,8 @@
   let finished = false;
   let model = null;
   let modelRequest = 0;
+  let audio = null;
+  let useRecorded = false;
 
   function disposeModel() {
     modelRequest += 1;
@@ -58,6 +61,13 @@
     generation += 1;
     window.clearTimeout(startTimer);
     utterance = null;
+    if (audio) {
+      audio.onplaying = audio.onended = audio.onerror = null;
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      audio = null;
+    }
     if (model) model.setSpeaking(false);
     if (synth) {
       synth.cancel();
@@ -96,9 +106,59 @@
     status.textContent = message || "语音暂不可用，可以点击下一句继续阅读。";
   }
 
+  function audioReady() {
+    state = "audio-ready";
+    guide.classList.remove("is-speaking");
+    if (model) model.setSpeaking(false);
+    pause.hidden = false;
+    pause.textContent = "播放备用语音";
+    status.textContent = "点击播放备用英语朗读";
+  }
+
+  function playRecorded() {
+    useRecorded = true;
+    const token = generation;
+    audio = new Audio(audioBase + "en-" + String(index + 1).padStart(2, "0") + ".mp3");
+    state = "playing";
+    pause.hidden = false;
+    pause.textContent = "暂停";
+    status.textContent = "正在加载备用英语朗读";
+    audio.onplaying = () => {
+      if (generation !== token) return;
+      state = "playing";
+      guide.classList.add("is-speaking");
+      if (model) model.setSpeaking(true);
+      pause.textContent = "暂停";
+      status.textContent = "备用英语朗读 · 中文字幕";
+    };
+    audio.onended = () => {
+      if (generation !== token) return;
+      guide.classList.remove("is-speaking");
+      if (model) model.setSpeaking(false);
+      advance();
+    };
+    audio.onerror = () => {
+      if (generation === token) manual("备用音频未能加载，可以点击下一句继续阅读。");
+    };
+    const playback = audio.play();
+    if (playback) playback.catch(() => {
+      if (generation === token) audioReady();
+    });
+  }
+
+  function fallbackToRecording() {
+    clearSpeech();
+    playRecorded();
+  }
+
   function speakScene() {
     clearSpeech();
     renderCaption();
+    const voice = voiceFor(language);
+    if (language === "en" && (useRecorded || !voice)) {
+      playRecorded();
+      return;
+    }
     if (!synth) { manual(); return; }
     state = "playing";
     pause.hidden = false;
@@ -109,7 +169,6 @@
     utterance.lang = language === "en" ? "en-GB" : "zh-CN";
     utterance.rate = language === "en" ? 0.94 : 0.96;
     utterance.pitch = 1.02;
-    const voice = voiceFor(language);
     if (voice) utterance.voice = voice;
     utterance.onstart = () => {
       if (generation !== token) return;
@@ -126,12 +185,19 @@
       advance();
     };
     utterance.onerror = () => {
-      if (generation === token) manual("语音未能播放，可以点击下一句继续阅读。");
+      if (generation !== token) return;
+      if (language === "en") fallbackToRecording();
+      else manual("语音未能播放，可以点击下一句继续阅读。");
     };
     startTimer = window.setTimeout(() => {
-      if (generation === token) manual("语音尚未启动，可以点击下一句继续阅读。");
+      if (generation !== token) return;
+      if (language === "en") fallbackToRecording();
+      else manual("语音尚未启动，可以点击下一句继续阅读。");
     }, 8000);
-    try { synth.speak(utterance); } catch (_) { manual(); }
+    try { synth.speak(utterance); } catch (_) {
+      if (language === "en") fallbackToRecording();
+      else manual();
+    }
   }
 
   function finish() {
@@ -168,6 +234,7 @@
     window.clearTimeout(exitTimer);
     lastTrigger = trigger;
     index = 0;
+    useRecorded = false;
     panel.hidden = false;
     guide.classList.remove("is-leaving", "has-finished");
     guide.classList.add("is-open");
@@ -197,16 +264,24 @@
     speakScene();
   }));
   pause.addEventListener("click", () => {
-    if (!synth) return;
+    if (state === "audio-ready" && audio) {
+      const token = generation;
+      audio.play().catch(() => { if (generation === token) audioReady(); });
+      return;
+    }
     if (state === "playing") {
-      synth.pause();
+      if (audio) audio.pause();
+      else if (synth) synth.pause();
       state = "paused";
       guide.classList.remove("is-speaking");
       if (model) model.setSpeaking(false);
       pause.textContent = "继续";
       status.textContent = "已暂停";
     } else if (state === "paused") {
-      synth.resume();
+      if (audio) {
+        const token = generation;
+        audio.play().catch(() => { if (generation === token) audioReady(); });
+      } else if (synth) synth.resume();
       state = "playing";
       guide.classList.add("is-speaking");
       if (model) model.setSpeaking(true);
