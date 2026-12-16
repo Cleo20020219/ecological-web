@@ -820,6 +820,7 @@ body[data-current-screen]:not([data-current-screen="home"]) .fairy-guide { displ
 .fairy-english { margin: 5px 0 3px; color: var(--deep); font-size: 14px; line-height: 1.5; }
 .fairy-chinese { margin: 0 0 11px; color: #465b49; font-size: 15px; line-height: 1.65; }
 .fairy-status { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.fairy-voice-credit { display: inline-block; margin-top: 3px; color: var(--green); font-size: 11px; text-decoration: underline; text-underline-offset: 2px; }
 .fairy-farewell { display: none; pointer-events: none; }
 .fairy-guide.is-leaving .fairy-farewell { display: block; position: absolute; right: 8px; bottom: 0; width: 140px; height: 210px; }
 .fairy-farewell .fairy-figure { width: 100%; height: 100%; animation: fairy-depart 1s ease-in both; }

@@ -9,7 +9,7 @@
       <button class="fairy-close" type="button" data-fairy-close aria-label="关闭导览">×</button>
     </div>
     <div class="fairy-language" role="group" aria-label="选择讲解语言">
-      <button type="button" data-fairy-lang="en" aria-pressed="true">English · 英式优先</button>
+      <button type="button" data-fairy-lang="en" aria-pressed="true">English · 英式讲解</button>
       <button type="button" data-fairy-lang="zh" aria-pressed="false">中文</button>
     </div>
     <div class="fairy-stage" aria-hidden="true">
@@ -28,6 +28,7 @@
       <button type="button" data-fairy-restart>重听</button>
     </div>
     <p class="fairy-status" data-fairy-status role="status"></p>
+    <a class="fairy-voice-credit" href="{{ "audio/fairy/CREDITS.txt" | relURL }}" target="_blank" rel="noopener">语音来源</a>
   </section>
   <div class="fairy-farewell" aria-hidden="true">
     {{ partial "fairy-figure.html" . }}
@@ -35,6 +36,6 @@
     <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
   </div>
   <ol data-fairy-scenes hidden>
-    {{ range hugo.Data.fairy.scenes }}<li data-en="{{ .en }}" data-zh="{{ .zh }}"></li>{{ end }}
+    {{ range hugo.Data.fairy.scenes }}<li data-en="{{ .en }}" data-zh="{{ .zh }}" data-start="{{ .start }}"></li>{{ end }}
   </ol>
 </aside>

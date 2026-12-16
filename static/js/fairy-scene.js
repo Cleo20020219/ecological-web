@@ -274,6 +274,8 @@ export function createFairyScene(container) {
   scene.add(dust);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let speaking = false;
+  let speechAmount = 0;
+  let previousMotionTime = null;
   let departure = null;
   let frame = 0;
   let start = null;
@@ -303,11 +305,15 @@ export function createFairyScene(container) {
     lastFrame = time;
     if (start === null) start = time;
     const t = (time - start) / 1000;
+    const dt = previousMotionTime === null ? 0.03 : Math.min(0.1, (time - previousMotionTime) / 1000);
+    previousMotionTime = time;
+    speechAmount += ((speaking ? 1 : 0) - speechAmount) * (1 - Math.exp(-dt * 12));
     const entrance = reduced ? 0 : Math.max(0, 1 - t / 0.75) ** 2;
     const blinkPhase = t % 4.1;
     const blink = reduced ? 1 : Math.max(0.06, Math.min(1, Math.abs(blinkPhase - 3.7) / 0.095));
     eyes.scale.y = blink;
-    mouth.scale.y = speaking && !reduced ? 0.014 + 0.018 * Math.abs(Math.sin(t * 13)) : 0.014;
+    const syllable = (0.5 + 0.5 * Math.sin(t * 12.5)) * (0.65 + 0.35 * Math.sin(t * 4.1));
+    mouth.scale.y = 0.014 + (reduced ? 0 : 0.017 * speechAmount * syllable);
     head.rotation.y = reduced ? 0 : Math.sin(t * 1.1) * 0.10;
     head.rotation.z = reduced ? 0 : Math.sin(t * 0.8) * 0.035;
     root.position.x = entrance * 0.7;
@@ -319,9 +325,12 @@ export function createFairyScene(container) {
     }
     for (const { side, shoulder, elbow, hand } of arms) {
       if (side === 1) {
-        shoulder.rotation.z = 2.22 + (reduced ? 0 : Math.sin(t * 3.0) * 0.12);
-        elbow.rotation.z = 0.50 + (reduced ? 0 : Math.sin(t * 3.0) * 0.14);
-        hand.rotation.z = Math.PI - 2.72;
+        const lower = reduced ? 0 : Math.min(1, Math.max(0, (t - 3.2) / 2.2));
+        const ease = lower * lower * (3 - 2 * lower);
+        const wave = reduced ? 0 : Math.sin(t * 3) * (1 - ease);
+        shoulder.rotation.z = 2.22 * (1 - ease) + 0.32 * ease + wave * 0.12;
+        elbow.rotation.z = 0.50 * (1 - ease) + 0.19 * ease + wave * 0.14;
+        hand.rotation.z = (Math.PI - 2.72) * (1 - ease);
       } else {
         shoulder.rotation.z = -0.32;
         elbow.rotation.z = -0.19;
